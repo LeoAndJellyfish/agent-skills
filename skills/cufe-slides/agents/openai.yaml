@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUFE Slides"
+  short_description: "使用中央财经大学 LaTeX Beamer 模板创建、编辑与编译中文学术幻灯片"
+  default_prompt: "请使用 $cufe-slides，根据我的内容制作中央财经大学风格的 LaTeX 幻灯片。"

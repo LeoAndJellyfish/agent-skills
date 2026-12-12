@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resumable Background Job"
+  short_description: "Launch long jobs safely with checkpoints and resume"
+  default_prompt: "Use $resumable-background-job to prepare and launch this long-running task in the background, then return after a startup health check."

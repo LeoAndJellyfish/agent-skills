@@ -1,0 +1,102 @@
+{
+  "name": "leoandjellyfish-agent-skills",
+  "owner": {
+    "name": "LeoAndJellyfish",
+    "email": "126968412+LeoAndJellyfish@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "LeoAndJellyfish 开源 AI Agent Skills 合集与统一索引",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "collaborative-development",
+      "description": "在用户与代理共同推进多阶段软件开发、重构或工程交付时使用。先确认路线与关键技术取舍，再按依赖推进并行任务，验证阶段交付并整理交接。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/collaborative-development"
+      ]
+    },
+    {
+      "name": "collaborative-research",
+      "description": "在用户与代理共同推进多阶段研究、论文复现、实验或证据综合时使用。先确认研究路线与判断条件，再并行推进证据准备、测量和核查，并保存可复核的阶段结论。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/collaborative-research"
+      ]
+    },
+    {
+      "name": "cufe-slides",
+      "description": "使用中央财经大学 CUFE LaTeX Beamer 模板创建、编辑和编译学术幻灯片，交付 PDF 与可编辑 TeX 源码。适用于中财风格的课程汇报、研究展示与答辩。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/cufe-slides"
+      ]
+    },
+    {
+      "name": "github-issue-to-release",
+      "description": "Run an evidence-based GitHub delivery workflow from issue intake through implementation, local verification, commit or pull request, GitHub Actions monitoring and repair, version tag and release publication, release-asset verification, and issue closure.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/github-issue-to-release"
+      ]
+    },
+    {
+      "name": "juya-daily-briefing",
+      "description": "检查橘鸦 Juya AI 早报文字版更新，按期号去重、核对原始来源并生成简短中文精选。适用于单次查询或已配置的日报订阅任务。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/juya-daily-briefing"
+      ]
+    },
+    {
+      "name": "research-talk-video",
+      "description": "撰写或润色有画面配合的研究讲演、案例分享和技术演示的口播稿，或制作旁白驱动的成片。适用于图表与录屏讲解、统一配音、双幕片头、品牌片尾、字幕对齐和局部剪辑迭代。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/research-talk-video"
+      ]
+    },
+    {
+      "name": "resumable-background-job",
+      "description": "Prepare and launch long-running local batch jobs as detached, checkpointed, resumable processes, then return after a startup health check. Use for model inference, data processing, downloads, indexing, or conversions expected to outlast the agent turn.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/resumable-background-job"
+      ]
+    },
+    {
+      "name": "academic-less-ai-tone",
+      "description": "润色中文学术论文、研究报告、讲座逐字稿及配套幻灯片，处理模板化表达、刻意口语和生硬衔接；先核对事实与论证，再改写完整句群，交付可直接使用的正文。",
+      "source": {
+        "source": "github",
+        "repo": "LeoAndJellyfish/academic-less-ai-tone"
+      },
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "homepage": "https://github.com/LeoAndJellyfish/academic-less-ai-tone"
+    },
+    {
+      "name": "ted-pre-master",
+      "description": "创作、修订与排练以观点为中心的演讲稿，适用于中文课堂汇报、研究分享、技术解释和公开演讲；依据 TED 一手资料安排理解次序，以两遍编辑核对证据并重写完整句群，兼顾讲者声线与实际时长。",
+      "source": {
+        "source": "github",
+        "repo": "LeoAndJellyfish/ted-pre-master"
+      },
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "homepage": "https://github.com/LeoAndJellyfish/ted-pre-master"
+    }
+  ]
+}

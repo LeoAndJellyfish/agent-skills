@@ -1,0 +1,52 @@
+{
+  "repository": "cufe-courses/CUFE_Courses",
+  "commit": "a14b5ffddd83c2c35675d05d6d1c9d95cc261a7b",
+  "path": "docs/中财模版/中财PPTlatex模版2",
+  "files": {
+    "CUFE_beamer.pdf": {
+      "gitBlobSha": "964b311f040c389f5620853f4c2ffaa4a0684071",
+      "sha256": "1f5bd0575fce01618ce26e4544a453e3c8b5319ec53b2cc210d58fdde4461ec1",
+      "size": 542852
+    },
+    "CUFE_beamer.tex": {
+      "gitBlobSha": "1716a8be0fd07a2cd3805ba563603cc0c5c9b75b",
+      "sha256": "14b77ddb26232b6f8593b54216b21de079f6e95bd89f62160e991dce799f98cd",
+      "size": 11913
+    },
+    "README.md": {
+      "gitBlobSha": "a7881f8d8fcacefb772b7ab7668652a90aba377c",
+      "sha256": "a56bf2029fa13789e159a13c5ee18308dca9c5a2f98f1ed565c515a6d667bacb",
+      "size": 783
+    },
+    "cufe.sty": {
+      "gitBlobSha": "c2ae4fc3053f4e1596dd27c0e35f1552bde08b42",
+      "sha256": "15b287bb3b812bccca7a36b2edb3215f67b32b2a150cdb295a3ca43284daae42",
+      "size": 3405
+    },
+    "latex模版压缩包.zip": {
+      "gitBlobSha": "aa0eb231fa1b6a1d7c1f30bee3267d7f76f321a7",
+      "sha256": "9106ea88f984214f19ccf44621e929dff09afc72ba6e7b57a028ba0a87649dca",
+      "size": 862634
+    },
+    "pic/dtmf.pdf": {
+      "gitBlobSha": "4f732408406ac9f56353d30befeb872463efa5af",
+      "sha256": "e74ae7a0bea8c53ccb3c7d48039749a02587ea7ff7f4c74f92d3bf0931c80abd",
+      "size": 5772
+    },
+    "pic/logo_faint.png": {
+      "gitBlobSha": "7eab79887a66c8827bceb4f4c92b151cc3f44899",
+      "sha256": "5abd83c75043674bf05a16cee280d0ee79b9eed02aeda6c582bf8c9226e062f9",
+      "size": 323700
+    },
+    "ref.bib": {
+      "gitBlobSha": "7f0464c21ac60b1c8e3b49f91959458d6b4aaf8d",
+      "sha256": "a5355e4dfa753ae8607ffb182d42e47225810478e089491f423fcb1b8964d75d",
+      "size": 169
+    },
+    "参考.png": {
+      "gitBlobSha": "fa86a48a391e05719561fc93900dc102443fb725",
+      "sha256": "29e86a51f45a35fad578861b7e7341202fa909679549ac439dafda306fbf2c5c",
+      "size": 253617
+    }
+  }
+}

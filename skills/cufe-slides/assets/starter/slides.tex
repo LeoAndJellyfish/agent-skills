@@ -1,0 +1,39 @@
+\documentclass[aspectratio=@@ASPECT@@]{beamer}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\setCJKfamilyfont{cufekai}[AutoFakeBold=2]{FandolKai-Regular.otf}
+\renewcommand{\kaishu}{\CJKfamily{cufekai}}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz,hyperref}
+\usepackage{cufe}
+
+\newcommand\Background{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt,outer sep=0pt,opacity=0.5]
+      at (current page.center)
+      {\includegraphics[height=0.8\paperheight]{pic/logo_faint.png}};
+  \end{tikzpicture}%
+}
+
+\title{@@TITLE@@}
+\subtitle{@@SUBTITLE@@}
+\author{@@AUTHOR@@}
+\institute[@@SHORT_INSTITUTE@@]{@@INSTITUTE@@}
+\date{@@DATE@@}
+
+\begin{document}
+\kaishu
+\begin{frame}
+  \Background
+  \titlepage
+\end{frame}
+
+\section{主要内容}
+\begin{frame}{主要内容}
+  \begin{itemize}
+    \item 研究问题与背景
+    \item 数据、方法与结果
+    \item 结论与讨论
+  \end{itemize}
+\end{frame}
+
+\end{document}

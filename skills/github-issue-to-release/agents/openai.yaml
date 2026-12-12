@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Issue to Release"
+  short_description: "Deliver GitHub work from issue through verified release"
+  default_prompt: "Use $github-issue-to-release to deliver this GitHub task from a tracked issue through a verified release."
