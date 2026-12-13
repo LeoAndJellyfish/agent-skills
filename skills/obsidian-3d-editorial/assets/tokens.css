@@ -1,0 +1,170 @@
+/* Obsidian 3D Editorial — Design Tokens & Component Primitives */
+
+:root {
+  --ob-void: #000000;
+  --ob-surface: #09090b;
+  --ob-surface-elevated: #111114;
+  --ob-surface-badge: #141416;
+
+  --ob-border-subtle: rgba(255, 255, 255, 0.09);
+  --ob-border-rim: rgba(255, 255, 255, 0.16);
+  --ob-border-bright: rgba(255, 255, 255, 0.28);
+
+  --ob-ink-white: #ffffff;
+  --ob-ink-primary: #f0f0f0;
+  --ob-ink-silver: #b5b5c0;
+  --ob-ink-secondary: #a1a1aa;
+  --ob-ink-muted: #63636b;
+
+  --ob-accent-emerald: #22c55e;
+  --ob-accent-emerald-soft: rgba(34, 197, 94, 0.2);
+  --ob-accent-amber: #f59e0b;
+  --ob-accent-amber-soft: rgba(245, 158, 11, 0.2);
+  --ob-accent-crimson: #ef4444;
+  --ob-accent-crimson-soft: rgba(239, 68, 68, 0.2);
+
+  --ob-font-serif: "Domaine Display", "Instrument Serif", "Playfair Display",
+    "EB Garamond", "Georgia", "Times New Roman", "Source Han Serif SC",
+    "Noto Serif SC", "Songti SC", "STSong", serif;
+  --ob-font-sans: "ABC Favorit", "Inter", "PingFang SC", "Noto Sans SC",
+    "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ob-font-mono: "Commit Mono", "JetBrains Mono", "SFMono-Regular",
+    "Cascadia Mono", Consolas, monospace;
+}
+
+.ob-canvas {
+  position: relative;
+  background-color: var(--ob-void);
+  color: var(--ob-ink-primary);
+  font-family: var(--ob-font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ob-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(20, 20, 22, 0.92);
+  border: 1px solid var(--ob-border-rim);
+  color: #d4d4d8;
+  font-family: var(--ob-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  width: fit-content;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ob-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--ob-accent-emerald);
+  box-shadow: 0 0 8px var(--ob-accent-emerald);
+}
+
+.ob-display-title {
+  margin: 0;
+  font-family: var(--ob-font-serif);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: var(--ob-ink-primary);
+  background: linear-gradient(180deg, #ffffff 0%, #dcdce4 55%, #a7a7b3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ob-display-numeral {
+  margin: 0;
+  font-family: var(--ob-font-serif);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums proportional-nums;
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4ec 50%, #9898a6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.92));
+}
+
+.ob-eyebrow {
+  margin: 0;
+  font-family: var(--ob-font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ob-ink-secondary);
+}
+
+.ob-subtitle {
+  margin: 0;
+  font-family: var(--ob-font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--ob-ink-secondary);
+  max-width: 44ch;
+}
+
+.ob-glass-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 22, 26, 0.92) 0%,
+    rgba(9, 9, 11, 0.98) 100%
+  );
+  border: 1px solid var(--ob-border-subtle);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 24px 60px rgba(0, 0, 0, 0.9);
+}
+
+.ob-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background: #f4f4f5;
+  color: #09090b;
+  font-family: var(--ob-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ob-halftone-grid {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 8px 8px;
+}
+
+.ob-mono-label {
+  font-family: var(--ob-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ob-ink-muted);
+}
+
+.ob-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px 20px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(9, 9, 11, 0.85);
+}

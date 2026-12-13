@@ -7,7 +7,7 @@
 
 ---
 
-## 仓内 Skills（8 个）
+## 仓内 Skills（9 个）
 
 | 技能 | 分类 | 适用场景 | 附带资源 |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 | [`research-talk-video`](skills/research-talk-video/SKILL.md) | 研究与学术汇报 | 研究讲演与技术演示的口播稿润色及旁白驱动成片，涵盖画面编排与片头片尾 | `scripts/render_outro.py`、`references/`、`docs/`、`agents/openai.yaml` |
 | [`cufe-slides`](skills/cufe-slides/SKILL.md) | 研究与学术汇报 | 使用中央财经大学 CUFE LaTeX Beamer 模板创建、编辑与编译中文学术幻灯片 | `scripts/`、`assets/`、`references/`、`agents/openai.yaml` |
 | [`institutional-doc-design`](skills/institutional-doc-design/SKILL.md) | 研究与文档排印 | 去除 AI Markdown 列表腔，按五大权威机构体系改写并导出打印级 HTML / A4 PDF | `scripts/`、`assets/`、`references/`、`agents/openai.yaml` |
+| [`obsidian-3d-editorial`](skills/obsidian-3d-editorial/SKILL.md) | 视觉与 3D 设计 | 黑曜石 3D 工业建模与暗黑编辑排印体系：Blender Cycles 场景脚本、AI 底图提示词与高反差衬线封面合成 | `scripts/`（含单测）、`assets/`、`references/`、`agents/openai.yaml` |
 | [`juya-daily-briefing`](skills/juya-daily-briefing/SKILL.md) | 信息跟踪 | 检查橘鸦 Juya AI 早报文字版更新，按期号去重、核对原始来源并生成中文精选 | 纯指令 Skill |
 
 ---
@@ -68,7 +69,7 @@ git clone https://github.com/LeoAndJellyfish/agent-skills.git
 ```text
 agent-skills/
 ├── .claude-plugin/
-│   └── marketplace.json           # 统一索引（8 个仓内 Skill + 2 个独立旗舰仓）
+│   └── marketplace.json           # 统一索引（9 个仓内 Skill + 2 个独立旗舰仓）
 ├── .github/
 │   └── workflows/
 │       └── validate-skills.yml    # CI：规范校验与脚本单元测试
@@ -81,6 +82,7 @@ agent-skills/
 │   ├── github-issue-to-release/
 │   ├── institutional-doc-design/
 │   ├── juya-daily-briefing/
+│   ├── obsidian-3d-editorial/
 │   ├── research-talk-video/
 │   └── resumable-background-job/
 ├── AGENTS.md
@@ -94,6 +96,7 @@ agent-skills/
 python scripts/validate_skills.py
 python -m unittest discover -s skills/resumable-background-job/scripts -p "test_*.py" -v
 python -m unittest discover -s skills/institutional-doc-design/scripts -p "test_*.py" -v
+python -m unittest discover -s skills/obsidian-3d-editorial/scripts -p "test_*.py" -v
 ```
 
 ---
@@ -103,3 +106,4 @@ python -m unittest discover -s skills/institutional-doc-design/scripts -p "test_
 - 本仓库整体采用 [MIT License](LICENSE) 开源。
 - [`skills/cufe-slides/assets/upstream/`](skills/cufe-slides/assets/upstream/) 保留了上游中央财经大学 LaTeX Beamer 模板原始资源，详细来源与致谢见 [`skills/cufe-slides/references/upstream.md`](skills/cufe-slides/references/upstream.md)。
 - [`skills/research-talk-video/`](skills/research-talk-video/README.md) 的讲解与画面节奏设计参考了 Apple Developer 技术讲座《Design for touch on Mac》。
+- [`skills/obsidian-3d-editorial/`](skills/obsidian-3d-editorial/SKILL.md) 的暗黑 3D 硬件质感与编辑排印体系提炼自 Resend（含 Resend Forge）的视觉设计语言。
