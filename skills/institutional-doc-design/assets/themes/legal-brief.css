@@ -1,0 +1,85 @@
+/* Archetype 3: Law Firm Memo / Statutory Judicial Brief */
+
+:root {
+  --accent: #1b2430;
+  --rule-strong: #1b2430;
+  --surface-tint: #f8f8f6;
+}
+
+body {
+  font-family: "Century Schoolbook", "Century", "EB Garamond", "Palatino Linotype", "Source Han Serif SC VF", "Source Han Serif SC", "Noto Serif SC", serif;
+  font-size: 11pt;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.masthead-legal {
+  border-top: 2pt solid #1b2430;
+  border-bottom: 1.2pt solid #1b2430;
+  padding: 10pt 0 9pt;
+  margin-bottom: 14pt;
+}
+
+.masthead-legal .firm-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1b2430;
+  margin-bottom: 4pt;
+}
+
+.masthead-legal h1 {
+  font-size: 16.5pt;
+  font-weight: 700;
+  line-height: 1.28;
+  margin: 0 0 8pt;
+}
+
+.memo-grid {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  row-gap: 3pt;
+  column-gap: 8pt;
+  border-top: 0.6pt solid var(--rule);
+  padding-top: 7pt;
+  font-size: 9.5pt;
+}
+
+.memo-grid .memo-k {
+  font-family: var(--font-sans);
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.memo-grid .memo-v {
+  font-family: var(--font-serif);
+  color: var(--ink);
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 12pt;
+  font-weight: 700;
+  color: #1b2430;
+  border-bottom: 0.5pt solid var(--rule);
+  padding-bottom: 2pt;
+}
+
+/* Single-spaced double-indented precedent blockquotes */
+blockquote {
+  margin: 0.85em 22pt;
+  padding: 4pt 10pt;
+  background: transparent;
+  border-left: 1.5pt solid #4b5563;
+  font-size: 9.8pt;
+  line-height: 1.42;
+}
+
+.doc-body {
+  max-width: 68ch;
+}

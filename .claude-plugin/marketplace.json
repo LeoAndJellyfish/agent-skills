@@ -37,6 +37,15 @@
       ]
     },
     {
+      "name": "institutional-doc-design",
+      "description": "将 Markdown 草稿或研究/商业材料改写并排印为具有权威机构质感的出版级文档（HTML 与 A4 PDF），支持联合国公文、顶级学术期刊、律所意见书、战略咨询简报与投行撕页研报五大体系。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/institutional-doc-design"
+      ]
+    },
+    {
       "name": "github-issue-to-release",
       "description": "Run an evidence-based GitHub delivery workflow from issue intake through implementation, local verification, commit or pull request, GitHub Actions monitoring and repair, version tag and release publication, release-asset verification, and issue closure.",
       "source": "./",

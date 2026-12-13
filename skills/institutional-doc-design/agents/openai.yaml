@@ -1,0 +1,4 @@
+interface:
+  display_name: "Institutional Document Design"
+  short_description: "将 Markdown 重构并排印为五大权威体系出版级文档（HTML/PDF）"
+  default_prompt: "请使用 $institutional-doc-design，去掉这份文稿的 AI Markdown 草稿感，按最合适的权威机构版式重构正文并渲染为打印级 HTML/PDF。"

@@ -7,7 +7,7 @@
 
 ---
 
-## 仓内 Skills（7 个）
+## 仓内 Skills（8 个）
 
 | 技能 | 分类 | 适用场景 | 附带资源 |
 | --- | --- | --- | --- |
@@ -17,6 +17,7 @@
 | [`collaborative-research`](skills/collaborative-research/SKILL.md) | 研究与学术汇报 | 多阶段研究、论文复现、实验或证据综合：先定协议与门槛，再保存可复核结论 | `agents/openai.yaml` |
 | [`research-talk-video`](skills/research-talk-video/SKILL.md) | 研究与学术汇报 | 研究讲演与技术演示的口播稿润色及旁白驱动成片，涵盖画面编排与片头片尾 | `scripts/render_outro.py`、`references/`、`docs/`、`agents/openai.yaml` |
 | [`cufe-slides`](skills/cufe-slides/SKILL.md) | 研究与学术汇报 | 使用中央财经大学 CUFE LaTeX Beamer 模板创建、编辑与编译中文学术幻灯片 | `scripts/`、`assets/`、`references/`、`agents/openai.yaml` |
+| [`institutional-doc-design`](skills/institutional-doc-design/SKILL.md) | 研究与文档排印 | 去除 AI Markdown 列表腔，按五大权威机构体系改写并导出打印级 HTML / A4 PDF | `scripts/`、`assets/`、`references/`、`agents/openai.yaml` |
 | [`juya-daily-briefing`](skills/juya-daily-briefing/SKILL.md) | 信息跟踪 | 检查橘鸦 Juya AI 早报文字版更新，按期号去重、核对原始来源并生成中文精选 | 纯指令 Skill |
 
 ---
@@ -67,7 +68,7 @@ git clone https://github.com/LeoAndJellyfish/agent-skills.git
 ```text
 agent-skills/
 ├── .claude-plugin/
-│   └── marketplace.json           # 统一索引（7 个仓内 Skill + 2 个独立旗舰仓）
+│   └── marketplace.json           # 统一索引（8 个仓内 Skill + 2 个独立旗舰仓）
 ├── .github/
 │   └── workflows/
 │       └── validate-skills.yml    # CI：规范校验与脚本单元测试
@@ -78,6 +79,7 @@ agent-skills/
 │   ├── collaborative-research/
 │   ├── cufe-slides/
 │   ├── github-issue-to-release/
+│   ├── institutional-doc-design/
 │   ├── juya-daily-briefing/
 │   ├── research-talk-video/
 │   └── resumable-background-job/
@@ -91,6 +93,7 @@ agent-skills/
 ```sh
 python scripts/validate_skills.py
 python -m unittest discover -s skills/resumable-background-job/scripts -p "test_*.py" -v
+python -m unittest discover -s skills/institutional-doc-design/scripts -p "test_*.py" -v
 ```
 
 ---
