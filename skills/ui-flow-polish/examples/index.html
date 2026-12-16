@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐跑记 · 三组界面实测</title>
+<style>
+* { box-sizing: border-box }
+:root { color-scheme: light; font: 16px/1.55 "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #17221e; background:#eeefeb }
+body { margin:0 auto; width:min(100% - 56px, 1242px); padding:32px 0 28px }
+header, .tools, .bar, .brand, .label, a, button { display:flex; align-items:center }
+header { justify-content:space-between; gap:24px; padding-bottom:24px; border-bottom:1px solid #b9beb9; flex-wrap:wrap }
+.brand { gap:14px }
+.brand svg { color:#006648; flex:none }
+h1 { font-size:clamp(1.25rem,2.3vw,1.75rem); font-weight:650; letter-spacing:-.03em; margin:0 }
+header p { margin:6px 0 0; color:#47524b; font-size:.94rem }
+.tools { gap:8px; flex-wrap:wrap }
+button, a { gap:7px; color:inherit; font:inherit; font-size:.875rem; font-weight:500; text-decoration:none }
+button { padding:0 14px; min-height:42px; background:transparent; border:1px solid #bbc1ba; border-radius:8px; cursor:pointer }
+button:hover { background:#fff }
+a { color:#305244; padding:8px 0 8px 8px }
+a:hover { text-decoration:underline }
+:focus-visible { outline:3px solid #006648; outline-offset:3px }
+main { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.2vw,32px) }
+.bar { min-height:70px; justify-content:space-between; flex-wrap:wrap; gap:6px; padding-block:10px }
+.label { gap:12px }
+.letter { line-height:1; font:600 15px/1.1 ui-monospace,Consolas,monospace; color:#005c44; border-inline-start:3px solid; padding:1px 0 1px 9px }
+h2 { font:600 15px/1.4 ui-monospace,Consolas,monospace; margin:0 }
+.hide-names h2 { visibility:hidden }
+iframe { display:block; width:100%; height:844px; border:0; border-radius:12px; box-shadow:0 1px 3px #14281c18, 0 8px 22px #14281c0b; background:white }
+footer { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:24px; font-size:.84rem; color:#505b54 }
+@media (max-width:1070px) {
+  body {width:min(100% - 32px, 550px);padding-top:20px}
+  main {grid-template-columns: minmax(0,1fr)}
+  iframe {height:min(844px,85svh)}
+  header {gap:16px}
+}
+@media (max-width:370px) { .label {gap:6px} h2 {font-size:13px} }
+@media (max-width:351px) { iframe {width:100vw;margin-inline:-16px;border-radius:0} }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">
+      <svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+        <path d="M1 9C9 9 10 3 19 3S30 9 39 9M1 19C9 19 10 13 19 13S30 19 39 19M1 29C9 29 10 23 19 23S30 29 39 29"/>
+      </svg>
+      <h1>潮汐跑记 · 三组界面实测</h1>
+    </div>
+    <p>点击同一次训练，核对分段配速，再返回周报。三组共用同一份模拟记录。</p>
+  </div>
+  <div class="tools">
+    <button type="button" id="blind">隐藏技能名</button>
+    <button type="button" id="reset"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M3 3v5h5M3.5 7.7a7 7 0 1 1 .2 5.3"/></svg>重置三组</button>
+  </div>
+</header>
+<main>
+  <section aria-label="方案 A">
+    <div class="bar">
+      <div class="label"><span class="letter">A</span><h2>modern-web-guidance</h2></div>
+      <a href="A.html" target="_blank" rel="noopener" aria-label="单独打开方案 A">单独打开 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </div>
+    <iframe name="run-preview" title="方案 A 的跑步周报" src="A.html"></iframe>
+  </section>
+  <section aria-label="方案 B">
+    <div class="bar">
+      <div class="label"><span class="letter">B</span><h2>de-ai-ui</h2></div>
+      <a href="B.html" target="_blank" rel="noopener" aria-label="单独打开方案 B">单独打开 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </div>
+    <iframe name="run-preview" title="方案 B 的跑步周报" src="B.html"></iframe>
+  </section>
+  <section aria-label="方案 C">
+    <div class="bar">
+      <div class="label"><span class="letter">C</span><h2>ui-flow-polish</h2></div>
+      <a href="C.html" target="_blank" rel="noopener" aria-label="单独打开方案 C">单独打开 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    </div>
+    <iframe name="run-preview" title="方案 C 的跑步周报" src="C.html"></iframe>
+  </section>
+</main>
+<footer><span>2026 年 12 月 7 日至 13 日 · 总计 16 公里 · 比上周多 4 公里</span><span>单独打开可查看桌面布局。</span></footer>
+<script>
+const blind = document.querySelector('#blind');
+blind.addEventListener('click', () => {
+  const hidden = document.body.classList.toggle('hide-names');
+  blind.textContent = hidden ? '显示技能名' : '隐藏技能名';
+});
+document.querySelector('#reset').addEventListener('click', () => {
+  for (const frame of document.querySelectorAll('iframe')) frame.replaceWith(frame.cloneNode());
+});
+</script>
+</body>
+</html>

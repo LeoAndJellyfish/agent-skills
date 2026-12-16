@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f5">
+<title>跑步周报 · 潮汐跑记</title>
+<style>
+:root {
+  --paper:#fff;
+  --ink:#191919;
+  --muted:#686868;
+  --wash:#f5f5f5;
+  --rule:rgba(0,0,0,.075);
+  --blue:#225dec;
+  --blue-ink:#164ed1;
+  --soft:#edf3ff;
+  --gutter:24px;
+  --inset:32px;
+  --type:Inter,Geist,"SF Pro Text","Segoe UI","PingFang SC","HarmonyOS Sans SC","Noto Sans SC",MiSans,"Microsoft YaHei UI",system-ui,sans-serif;
+}
+* {box-sizing:border-box}
+html {color-scheme:light;-webkit-text-size-adjust:100%;scrollbar-gutter:stable both-edges}
+body {
+  margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 var(--type);
+  font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,p,figure,dl,dd,ol {margin:0}
+h1,h2 {line-height:1.4;letter-spacing:-.025em;text-wrap:balance}
+button,a {color:inherit;font:inherit;font-variant-numeric:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a {text-decoration:none}
+button {border:0;padding:0;background:transparent;cursor:pointer}
+:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+[tabindex="-1"]:focus {outline:none}
+svg {display:block}
+::selection {background:#dbe6ff;color:#111}
+[hidden] {display:none!important}
+.defs {position:absolute;width:0;height:0;overflow:hidden}
+.app {max-width:1184px;margin-inline:auto;padding:40px 32px max(40px,env(safe-area-inset-bottom))}
+.masthead,.brand,.period,.head,.rise,.back,.line,.metric,.data,.run,.row-text,.week-total {display:flex;align-items:center}
+.masthead,.head {justify-content:space-between;gap:16px}
+.masthead {min-height:40px;margin-bottom:var(--gutter)}
+.brand {gap:8px;white-space:nowrap;font-weight:780;font-size:21px;letter-spacing:-.025em}
+.mark {width:39px;height:32px;color:var(--blue)}
+.section-name {
+  line-height:1.3;font-weight:500;color:#555;font-size:16px;margin-left:8px;
+  padding-left:16px;border-left:1px solid #d4d4d4;letter-spacing:0;
+}
+.period,.back {font-size:15px;gap:8px;font-weight:500;line-height:24px}
+.period {color:#505050;white-space:nowrap}
+.icon {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.period .icon {color:#626262}
+.back {border-radius:10px;height:44px;justify-content:center;padding-inline:16px;background:white}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}
+.paper {min-width:0;background:var(--paper);border-radius:20px;overflow:hidden}
+.hero {position:relative;grid-column:1/-1;display:flex;align-items:center;height:272px;padding:var(--inset)}
+.hero-copy {position:relative;z-index:1}
+.hero h1,.head h2 {font-size:20px;font-weight:690}
+.line {gap:16px}
+.rise {color:var(--blue-ink);font-size:15px;font-weight:650;gap:4px;line-height:24px}
+.rise .icon {width:18px;height:18px}
+.metric {margin-block:8px 16px;gap:16px;align-items:baseline}
+.numeral {font-family:Inter,Geist,"SF Pro Display","Segoe UI",system-ui,sans-serif;font-weight:660;line-height:1.08;letter-spacing:-.055em}
+.metric .numeral {font-size:100px;margin-left:-.055em}
+.metric .unit {font-weight:520;font-size:21px}
+.week-total {gap:16px;color:var(--muted);font-size:16px;white-space:nowrap}
+.week-total strong {font-weight:600;color:#353535}
+.week-total strong::before {display:inline-block;content:"";width:3px;height:3px;border-radius:50%;background:#aaa;margin:0 16px 4px 0}
+.landscape {position:absolute;height:100%;width:69%;bottom:0;right:0;pointer-events:none}
+.block {padding:var(--inset);display:flex;flex-direction:column}
+.head {min-height:28px;margin-bottom:16px}
+.note {font-size:14px;font-weight:470;color:var(--muted)}
+.plot {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative;flex:1;isolation:isolate;padding:0;list-style:none;min-height:232px}
+.plot li {display:flex;min-width:0;flex-direction:column;align-items:center;isolation:isolate}
+.guides {z-index:-1;position:absolute;top:40px;bottom:48px;left:0;right:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.guides i {width:100%;border-bottom:1px dashed rgb(0 0 0 / .06)}
+.guides i:last-child {border-bottom:1px solid var(--rule)}
+.column {width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;margin-top:40px;position:relative}
+.bar {position:relative;width:min(32px,56%);height:var(--distance);border-radius:5px 5px 2px 2px;background:var(--blue);transition:background .18s}
+.bar::after {content:"";border-radius:inherit;position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0 calc(var(--step) - 1px),rgba(255,255,255,.33) calc(var(--step) - 1px) var(--step))}
+.bar b,.rest {position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.bar b {font-weight:640;font-size:17px;bottom:calc(100% + 8px);letter-spacing:-.025em}
+.rest {font-size:13px;bottom:8px;color:#757575}
+.weekday {font-size:14px;line-height:24px;color:#656565;height:48px;padding-top:16px}
+li[data-active] .weekday {font-weight:590;color:var(--ink)}
+.plot .focus .bar {background:#104ad0}
+.plot .focus .bar b,.plot .focus .weekday {color:var(--blue-ink)}
+.runs .head {margin-bottom:8px}
+.entries {flex:1;display:flex;flex-direction:column;margin-bottom:-8px}
+.run {padding:16px 0;gap:16px;min-width:0;position:relative;flex:1;isolation:isolate}
+.run:last-child {padding-bottom:8px}
+.run + .run {border-top:1px solid var(--rule)}
+.run::before {content:"";position:absolute;inset:4px -12px;z-index:-1;border-radius:12px;transition:background .16s}
+.run:last-child::before {bottom:-4px}
+.thumb {width:64px;height:64px;flex:none;border-radius:10px;background:#f4f4f4}
+.row-text {flex:1;min-width:0;align-items:flex-start;flex-direction:column;gap:4px}
+.run-name {font-size:17px;font-weight:660;line-height:1.45;letter-spacing:-.015em}
+.detail-name,.run-name {text-wrap:pretty;overflow-wrap:anywhere}
+.tail {display:inline-block}
+.meta {display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;color:var(--muted);font-size:14px;line-height:22px}
+.meta span {white-space:nowrap}
+.pace::before {content:"·";margin-right:8px;font-weight:700}
+.data {flex:none;gap:4px;align-items:baseline;font-weight:600;font-size:22px;letter-spacing:-.02em}
+.data small {color:var(--muted);font-size:13px;font-weight:470;letter-spacing:normal}
+.arrow {color:#737373;transition:transform .18s}
+@media (hover:hover) {
+  .run:hover::before {background:#f7f7f7}
+  .run:hover .arrow {transform:translateX(3px);color:var(--blue)}
+  .back:hover {color:var(--blue-ink)}
+}
+.run:active::before,.back:active {background:#efefef}
+.run:focus-visible {outline:none}
+.run:focus-visible::before {outline:2px solid var(--blue);outline-offset:-2px}
+.detail-copy {padding:var(--inset) var(--inset) 0;position:relative;z-index:1}
+.summary {display:flex;flex-direction:column;justify-content:space-between}
+.detail-date {font-size:15px;color:var(--muted);font-weight:500}
+.detail-name {font-weight:720;margin-top:8px;font-size:clamp(24px,2.2vw,32px)}
+.summary .metric {margin-block:24px}
+.summary .numeral {font-size:72px}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 var(--inset);position:relative;z-index:1}
+.stats dt {font-size:14px;color:var(--muted)}
+.stats dd {font-size:26px;font-weight:630;letter-spacing:-.025em;margin-top:4px}
+.stats small {font-size:13px;color:#555;font-weight:450;margin-left:4px}
+.place {width:100%;margin-top:16px;aspect-ratio:240/128}
+.splits {align-self:start}
+.splits table {width:100%;border-collapse:collapse;table-layout:fixed}
+th,td {text-align:left;padding:0}
+thead th {color:var(--muted);font-weight:450;font-size:13px;height:40px}
+tbody tr {border-top:1px solid var(--rule)}
+tbody th {font-weight:510;color:#595959;width:14%}
+thead th:first-child {width:14%}
+thead th:nth-child(2) {width:24%}
+thead th:last-child {text-align:right}
+tbody td,tbody th {height:52px}
+td {font-weight:620;font-size:18px;letter-spacing:-.015em}
+.delta {display:flex;align-items:center;gap:16px}
+.scale {position:relative;height:24px;flex:1;display:flex;align-items:center}
+.scale::before {content:"";height:1px;width:100%;background:var(--rule)}
+.scale::after {content:"";position:absolute;left:50%;width:1px;height:100%;background:#bababa}
+.scale i {position:absolute;left:50%;height:10px;width:var(--size);background:var(--blue);border-radius:0 4px 4px 0}
+.slow .scale i {left:auto;right:50%;background:#cacaca;border-radius:4px 0 0 4px}
+.faster {color:var(--blue-ink)}
+.change {min-width:5em;font-weight:500;font-size:14px;text-align:right;white-space:nowrap}
+.slow,.same {color:#636363}
+td.fastest {color:var(--blue-ink)}
+@media (min-width:921px) {
+  .splits {align-self:stretch}
+  .splits table {height:100%}
+  .splits tbody tr {height:var(--row-height)}
+}
+@media (max-width:1080px) {
+  :root {--inset:24px;--gutter:16px}
+  .app {padding:32px 24px}
+  .run {gap:8px}
+  .landscape {-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%);mask-image:linear-gradient(90deg,transparent,#000 13%)}
+  .thumb {width:56px;height:56px;margin-right:8px}
+  .run-name {font-size:16px}
+  .meta {font-size:13px}
+  .hero {height:248px}
+  .metric .numeral {font-size:88px}
+  .summary .numeral {font-size:64px}
+}
+@media (max-width:920px) {
+  .app {max-width:780px;padding-top:24px}
+  .grid {grid-template-columns:minmax(0,1fr)}
+  .hero {height:232px}
+  .hero .numeral {font-size:76px}
+  .week-total {gap:8px;font-size:14px}
+  .week-total strong::before {margin-right:8px}
+  .landscape {width:61%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
+  .plot {min-height:204px}
+  .column,.guides {margin-top:0}
+  .column {margin-top:32px}
+  .guides {top:32px}
+  .head {margin-bottom:8px}
+  .run {gap:16px}
+  .thumb {width:60px;height:60px;margin-right:0}
+  .run-name {font-size:17px}
+  .meta {font-size:14px}
+  .detail-grid .summary {display:grid;grid-template-columns:60% 40%;align-items:center}
+  .detail-copy {width:auto;padding-right:8px}
+  .summary .metric {margin:16px 0 24px}
+  .place {grid-area:1/2;margin:16px 0;aspect-ratio:1.7;width:calc(100% - var(--inset));border-radius:12px;background:#f5f5f5}
+  .stats {grid-column:1/-1;grid-row:2;padding-block:16px;gap:8px;background:white;border-top:1px solid var(--rule)}
+  .stats dd {font-size:22px}
+}
+@media (max-width:640px) {
+  :root {--inset:20px}
+  html {scrollbar-gutter:auto}
+  .app {padding:16px 16px max(24px,env(safe-area-inset-bottom))}
+  .paper {border-radius:16px}
+  .brand {font-size:18px}
+  .mark {width:32px;height:28px}
+  .section-name {font-size:14px;padding-left:8px;margin-left:0}
+  .period,.back {font-size:13px;gap:4px}
+  .period .icon {width:16px}
+  .masthead {gap:8px}
+  .hero {height:208px}
+  .hero h1,.head h2 {font-size:18px}
+  .line {gap:8px}
+  .rise {font-size:14px}
+  .rise .icon {width:16px;height:16px}
+  .metric {margin-block:8px;gap:8px}
+  .hero .numeral {font-size:64px}
+  .metric .unit {font-size:16px}
+  .landscape {height:87%;width:56%}
+  .week-total {align-items:start;flex-direction:column;gap:0;font-size:14px;line-height:23px}
+  .week-total strong::before,.period .icon {display:none}
+  .note {font-size:13px}
+  .head {min-height:24px}
+  .plot {min-height:180px}
+  .bar {width:min(24px,53%)}
+  .bar b {font-size:15px}
+  .rest {font-size:12px}
+  .weekday {font-size:13px;height:32px;padding-top:8px}
+  .guides {bottom:32px}
+  .run {gap:8px;padding:16px 0}
+  .runs .head {margin-bottom:0}
+  .thumb {width:52px;height:52px;margin-right:4px}
+  .run-name {font-size:16px}
+  .meta {font-size:13px}
+  .data {font-size:19px}
+  .data small {font-size:12px}
+  .arrow {width:16px;height:16px}
+  .entries {margin-bottom:-8px}
+  .detail-name {font-size:22px}
+  .detail-date {font-size:13px}
+  .summary .numeral {font-size:48px}
+  .summary .metric {margin:8px 0 16px}
+  .detail-grid .summary {grid-template-columns:64% 36%}
+  .place {aspect-ratio:1.45}
+  .stats dt,.stats small {font-size:12px}
+  .stats dd {font-size:20px;line-height:1.25;white-space:nowrap}
+  tbody td,tbody th {height:44px}
+  td {font-size:17px}
+  .delta {gap:8px}
+  .change {font-size:13px;min-width:4.5em}
+}
+@media (max-width:440px) {
+  .hero {height:176px}
+  .block {padding-block:16px}
+  .runs .head {margin-bottom:8px}
+  .run {padding-block:8px}
+  .place {aspect-ratio:1.05}
+  .hero .numeral {font-size:clamp(49px,14.8vw,64px)}
+  .landscape {height:84%;width:55%}
+  .rise {gap:0;font-size:13px}
+  .run .pace {font-size:12px}
+  .meta {gap:0 4px;font-size:12px}
+  .pace::before {margin-right:4px}
+  .period {font-size:12px}
+  .section-name {font-size:13px}
+  .run {gap:8px}
+  .data {display:flex;flex-direction:column;align-items:flex-end;gap:0;line-height:1.3}
+  .row-text {gap:4px}
+  .meta {line-height:18px}
+}
+@media (max-width:380px) {
+  :root {--inset:16px}
+  .app {padding-inline:16px}
+  .hero {height:176px}
+  .line {gap:8px}
+  .hero h1 {font-size:16px}
+  .landscape {height:74%;width:54%}
+  .brand {font-size:16px;gap:4px}
+  .section-name {margin-left:4px}
+  .thumb {width:44px;height:48px}
+  .arrow {width:14px}
+  .run-name {font-size:15px}
+  .week-total {font-size:13px}
+  .stats small {font-size:11px;margin-left:2px}
+  .stats dd {font-size:18px}
+  .stats small {letter-spacing:-.03em}
+  .detail-name {font-size:20px}
+}
+@media (max-width:350px) {
+  .mark {width:26px}
+  .section-name {border-left:0;padding-left:0}
+  .run .pace {display:none}
+  .period {font-size:11px}
+  .app {padding:8px 8px 16px}
+  .metric .unit {font-size:14px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-old(root) {animation:out .19s ease-in both}
+  ::view-transition-new(root) {animation:in .3s cubic-bezier(.2,.7,.2,1) both}
+  html.return ::view-transition-new(root) {animation-name:back-in}
+  html.return ::view-transition-old(root) {animation-name:back-out}
+  .enter {animation:in .27s ease-out both}
+  .return .enter {animation-name:back-in}
+}
+@keyframes in {from {opacity:0;transform:translateX(24px)}}
+@keyframes out {to {opacity:0;transform:translateX(-16px)}}
+@keyframes back-in {from {opacity:0;transform:translateX(-24px)}}
+@keyframes back-out {to {opacity:0;transform:translateX(16px)}}
+@media (prefers-reduced-motion:reduce) {* {transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+
+  <g id="bird" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M-12 0Q-6 -1 0 5Q3 -3 13 -4"/>
+  </g>
+  <g id="light">
+    <path d="M-10 0L-5-55H5L10 0Z" fill="white" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M2-55L4-1H10L5-55ZM-6-42H6L7-31H-7ZM-8-22H8L9-11H-9Z" fill="currentColor"/>
+    <path d="M-7-55H7L9-59H-9ZM-8-69L0-76L8-69ZM-3 0V-6Q0-9 3-6V0Z" fill="currentColor"/>
+    <path d="M-5-59V-69H5V-59Z" stroke="currentColor" stroke-width="1.6" fill="white"/>
+    <path d="M0-76V-80M-9-59V-63H9V-59M-2-68V-60M2-68V-60" stroke="currentColor" fill="none" stroke-width="1.25"/>
+  </g>
+  <g id="water" fill="none" stroke="#727272" stroke-linecap="round" stroke-width=".85">
+    <path d="M0 83H116M123 83H210M225 83H240M0 91H62M80 88H118M42 96H96M71 100H93M119 99H127M100 103H162M17 104H40M150 93H174M112 92H145M136 96H187M180 108H233M94 108H124M142 113H199M40 111H92M62 118H79M103 121H142M0 124H66M178 119H228"/>
+    <path d="M84 87h15m-18 6h23m-17 4h20m-5 8h10m-34 8h30m-18 4h8m9-4h5m-16 12h8" stroke="var(--blue)" stroke-width="1.5"/>
+  </g>
+  <g id="scene08">
+    <circle cx="107" cy="42" r="23" fill="var(--blue)"/>
+    <path fill="#dcdcdc" d="M0 52L34 41L43 58L56 44L82 64L90 62L113 71L138 60L143 62L180 49L192 51L225 44L240 54V83H0Z"/>
+    <path fill="#aaa" d="M0 76H42V65H48V72H65V68H72V75H79V68H82V73H99V78H116V72H125V67H131V71H154V62H161V72H182V68H191V75H240V83H0Z"/>
+    <use href="#water"/>
+    <g stroke="currentColor" fill="none">
+      <path d="M0 62H240M0 58H240M12 58V62M25 58V62M38 58V62M51 58V62M64 58V62M77 58V62M90 58V62M103 58V62M116 58V62M129 58V62M142 58V62M155 58V62M168 58V62M181 58V62M194 58V62M207 58V62"/>
+      <path d="M-20 92Q32 37 80 92Q120 37 160 92Q204 37 260 92M0 65H240M78 67V91M162 67V91" stroke-width="3.5"/>
+    </g>
+    <path d="M0 81Q39 78 50 85L82 90L91 96L68 98L42 113L0 114ZM240 84L191 87L170 95L183 99L150 114L136 114L97 128H240Z" fill="currentColor"/>
+    <path d="M120 130L172 111L212 104L146 130ZM21 79L58 89L38 90Z" fill="white"/>
+    <use href="#bird" transform="translate(141 24) scale(.68)"/>
+    <use href="#bird" transform="translate(152 32) scale(.45)"/>
+  </g>
+  <g id="scene10">
+    <path d="M0 61L32 51L45 54L71 44L93 58L104 55L131 70L162 57L186 59L200 55L240 66V83H0Z" fill="#d5d5d5"/>
+    <path d="M0 73L12 62L27 67L39 68L52 72L68 68L81 74L95 75L107 80L113 83H0Z" fill="#999"/>
+    <use href="#water"/>
+    <path d="M103 17A15 15 0 1 0 117 37A16 16 0 0 1 103 17Z" fill="var(--blue)"/>
+    <g fill="var(--blue)"><circle cx="76" cy="21" r="1.5"/><circle cx="164" cy="27" r="1.8"/><circle cx="66" cy="37" r="1"/><circle cx="119" cy="12" r="1.15"/></g>
+    <path d="M135 34L25 42L21 58L135 37Z" fill="white"/>
+    <use href="#light" transform="translate(138 82) scale(.72)"/>
+    <path d="M0 96L53 100L82 110L103 110L128 125L145 128H0ZM240 75L209 73L197 68L189 69L169 76L146 75L126 79L119 87L111 88L99 95L169 98L138 106L114 111L94 128H240Z" fill="currentColor"/>
+    <path d="M174 111L212 91L180 102L155 103L139 110L150 108L124 125ZM119 92L131 83L141 83L131 87ZM165 91L186 79L181 89ZM196 123L206 108L217 103Z" fill="white"/>
+    <path d="M33 84H88M93 92H107M124 100H138M45 117H60" stroke="var(--blue)" stroke-width="1.5"/>
+  </g>
+  <g id="palm" fill="currentColor">
+    <path d="M2 0Q-2-50-13-73Q-7-45-4 0ZM-13-72Q-33-100-51-73Q-33-82-13-72ZM-13-72Q-19-105-34-103Q-28-100-13-72ZM-13-72Q5-104 21-90Q7-90-13-72ZM-13-72Q15-88 25-60Q8-76-13-72ZM-13-72Q3-71-1-41Q-5-60-13-72ZM-13-72Q-28-81-41-52Q-29-67-13-72ZM-13-72Q-25-63-20-45Q-19-61-13-72Z"/>
+  </g>
+  <g id="scene12">
+    <circle cx="106" cy="54" r="26" fill="var(--blue)"/>
+    <path d="M0 54L49 46L70 60L79 54L107 74L121 67L138 73L155 64L161 67L198 44L240 60V83H0Z" fill="#dbdbdb"/>
+    <use href="#water"/>
+    <path d="M0 62L44 71L64 74L87 80L90 84H0ZM240 90L194 84L162 89L141 100L118 103L99 122L65 128H240Z" fill="currentColor"/>
+    <path d="M77 66L85 82L79 76L66 76Z" fill="white"/>
+    <use href="#palm" transform="translate(161 107) rotate(-8) scale(.94)"/>
+    <use href="#palm" transform="translate(167 102) rotate(24) scale(.73)"/>
+    <use href="#palm" transform="translate(73 85) rotate(15) scale(.54)"/>
+    <use href="#bird" transform="translate(85 21) scale(.64)"/>
+    <path d="M70 115L42 87L57 111L54 91L66 110L71 97L72 115L84 105L79 118L97 114L94 123L126 128H0V96ZM126 99L111 82L124 91L125 83L133 91L140 84L137 104Z" fill="currentColor"/>
+    <path d="M128 128Q126 114 177 106Q185 101 169 94Q194 101 186 108Q143 120 146 128" fill="white"/>
+    <path d="M80 90H109M95 99H118M96 109H103" stroke="var(--blue)" stroke-width="1.5"/>
+  </g>
+</defs>
+</svg>
+<div class="app">
+  <header class="masthead">
+    <div class="brand">
+      <svg viewBox="0 0 41 32" class="mark" aria-hidden="true">
+        <path fill="currentColor" d="M0 23C7 23 11 18 16 10C20 4 24 2 30 3L25 11C23 11 21 13 19 16C13 25 8 28 0 28ZM14 28C21 23 24 13 31 13H41L37 19H31C29 19 27 24 24 28Z"/>
+        <circle fill="currentColor" cx="36" cy="6.5" r="4"/>
+      </svg>
+      潮汐跑记<span class="section-name" id="section">跑步周报</span>
+    </div>
+    <div class="period" id="period">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3V7M16 3V7M3.5 10H20.5M8 14H9M12 14H13M8 17H9"/></svg>
+      <span><time datetime="2026-12-07">2026年12月7日</time> – <time datetime="2026-12-13">13日</time></span>
+    </div>
+    <button hidden class="back" type="button" data-back>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5L4 12L11 19"/></svg>
+      返回周报
+    </button>
+  </header>
+  <main>
+    <div id="report" class="grid">
+      <section class="paper hero">
+        <div class="hero-copy">
+          <div class="line">
+            <h1 tabindex="-1">本周跑量</h1>
+            <span class="rise" aria-label="较上周增长">
+              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 15L8 9L11 12L18 5M12 5H18V11"/></svg>
+              <span id="increase"></span>
+            </span>
+          </div>
+          <p class="metric"><span class="numeral" id="km"></span><span class="unit">公里</span></p>
+          <p class="week-total"><span id="baseline"></span><strong id="diff"></strong></p>
+        </div>
+        <svg class="landscape" viewBox="0 0 760 272" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <circle cx="520" cy="104" r="67" fill="var(--blue)"/>
+          <g stroke-linecap="round">
+            <path d="M40 172L84 161L109 161L158 150L184 155L225 142L245 146L266 142L299 151L337 144L382 156L415 146L476 163L533 154L562 159L601 142L635 147L682 129L733 125L760 129V175H40Z" fill="#e9e9e9"/>
+            <path d="M112 174L167 166L210 160L223 163L242 157L256 157L297 151L324 162L342 159L391 169L420 161L452 169L498 169L571 156L607 162L691 142L760 148V182Z" fill="#d6d6d6"/>
+            <path d="M39 176Q234 171 760 172V268H17L157 244L72 239L101 224L60 213L105 210L51 206L160 186L88 181L194 179Z" fill="#f3f3f3"/>
+            <path d="M72 173H133M148 173H684M113 184H198M139 179H275M62 198H87M101 198H139M164 193H184M209 188H277M284 180H324M336 181H401M427 178H481M492 191H521M80 216H145M162 206H235M189 201H201M219 210H251M138 222H190M74 235H134M287 217H366M309 210H374M387 212H440M396 188H462M451 194H490M490 208H549M570 189H650M542 201H652M609 195H669M586 181H614M698 185H747" fill="none" stroke="#919191" stroke-width=".8"/>
+            <path d="M448 174H578M461 178H563M492 182H537M549 182H582M493 186H551M475 189H524M536 191H565M506 196H536M514 201H567M486 205H533M536 209H564" stroke="var(--blue)" opacity=".76" fill="none" stroke-width="1.5"/>
+            <path d="M107 104H188M202 104H243M143 109H168M183 109H217M574 90H633M590 85H648M618 95H651M665 68H704" fill="none" stroke="#d3d3d3"/>
+            <g fill="currentColor">
+              <path d="M135 171L167 164L187 166L196 160L221 159L253 163L292 171ZM226 158L226 152L236 149L246 152V159Z"/>
+              <path d="M231 151V146L237 142L244 146V152M257 164L267 146L261 165M280 167L282 158L288 160V168"/>
+            </g>
+            <g transform="translate(386 182)">
+              <path d="M-23-5H21L16 0H-18Z" fill="currentColor"/>
+              <path d="M-19-8L0-39V-8ZM3-30L15-8H3Z" fill="white" stroke="currentColor" stroke-width="1"/>
+            </g>
+            <use href="#light" transform="translate(652 147) scale(1.12)"/>
+            <path d="M620 145V130L633 124L647 130V149H620" stroke="currentColor" stroke-width="1.4" fill="white"/>
+            <path d="M614 131L632 122L647 129V132ZM623 136H629V144H623ZM636 136H641V141H636Z" fill="currentColor"/>
+            <path d="M572 174L579 168L593 165L605 154L612 154L616 144L633 143L661 140L683 133L708 140L729 132L760 118V182L696 178L673 187L642 180L646 173Z" fill="currentColor"/>
+            <path d="M591 170L612 157L623 150L608 166ZM622 168L635 149L645 149L629 159ZM655 166L676 140L668 157ZM715 163L748 131L734 155ZM675 175L712 154L701 168Z" fill="#eee"/>
+            <path d="M565 175H582M601 181H635M665 188H729M718 191H760" stroke="currentColor"/>
+            <g fill="currentColor"><path d="M693 147L697 110L700 143ZM699 142L705 119L707 146ZM712 147L716 125L718 145ZM730 132L733 102L736 135ZM735 133L742 91L746 140ZM752 125L753 96L760 117Z"/></g>
+            <use href="#bird" transform="translate(212 64) rotate(13) scale(.9)"/>
+            <use href="#bird" transform="translate(242 78) rotate(-4) scale(.65)"/>
+            <use href="#bird" transform="translate(256 51) rotate(-4) scale(.6)"/>
+            <use href="#bird" transform="translate(591 46) rotate(-9) scale(.84)"/>
+            <use href="#bird" transform="translate(613 36) rotate(17) scale(.56)"/>
+            <path d="M0 272C217 218 386 222 482 215C562 209 655 216 760 195V272Z" fill="white"/>
+            <path d="M52 257C245 216 411 222 482 215C562 209 655 216 760 195" stroke="currentColor" fill="none" stroke-width="1.5"/>
+            <path d="M22 272C261 217 526 248 760 204C606 240 344 230 167 272Z" fill="var(--blue)"/>
+            <path d="M230 272C349 245 594 249 760 214M558 272C592 263 730 256 760 247" stroke="#aaa" fill="none"/>
+            <path d="M595 272L657 252L683 237L676 252L705 212L699 245L737 222L727 234L760 203V272Z" fill="currentColor"/>
+            <path d="M680 272L760 222L707 264L760 246L736 266L760 264" fill="white"/>
+            <path d="M314 227L492 218L474 223L511 223L361 229L431 224Z" fill="#222"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="white">
+            <path d="M392 57C380 39 370 50 360 54Q341 61 333 52Q341 67 359 62Q352 66 340 65Q353 74 374 59Q383 53 392 63" fill="currentColor"/>
+            <path d="M388 58Q383 43 391 40Q403 33 417 46L421 54L417 59Z" fill="currentColor"/>
+            <path d="M389 64L387 85L400 88L402 76Q411 82 413 75L414 70L419 68L415 61L416 53L399 50Z"/>
+            <path d="M388 67L381 57Q380 36 398 36Q416 37 418 51L429 53L397 55L395 66L392 60Q385 59 392 68L388 70Z" fill="currentColor"/>
+            <path d="M381 55L397 51L418 51" fill="none" stroke="white" stroke-width="1.2"/>
+            <path d="M401 76L393 71L399 81ZM407 58H416L413 62H409Z" fill="currentColor" stroke-width=".85"/>
+            <path d="M395 84Q405 87 410 103L415 112L430 97L432 89L436 85L438 87L437 92L443 88Q449 88 448 96L435 104Q426 124 417 129Q411 132 402 122L385 105Z"/>
+            <path d="M388 101L404 97L414 118L418 115L415 123L404 124Z" fill="currentColor"/>
+            <path d="M428 98L436 105L440 101L432 94Z" fill="currentColor"/>
+            <path d="M346 141L375 156L330 188Q321 195 310 190L268 170L269 156L317 172Z"/>
+            <path d="M319 179L347 149L365 154L359 166L323 190L311 189L278 175L280 167Q295 168 307 178Z" fill="currentColor"/>
+            <path d="M289 161L282 177L265 168L268 154Z"/>
+            <path d="M285 160L278 174M280 159L275 172" fill="none" stroke-width="1.4"/>
+            <path d="M271 155L268 168Q265 169 265 174Q265 188 258 187L250 183L254 164Q252 151 259 150Z" fill="currentColor"/>
+            <path d="M258 150Q253 150 251 164L247 181Q246 185 253 187Q249 181 255 173L259 159L263 151Z"/>
+            <path d="M255 172L263 167" stroke="white" stroke-width="1.3"/>
+            <path d="M368 134L407 151Q422 155 425 166L442 208L431 215L417 194Q408 182 405 171L373 167L354 158Z"/>
+            <path d="M372 165L404 167L411 170Q411 177 424 192L434 209L431 212L415 190Q409 182 405 172Z" fill="currentColor"/>
+            <path d="M425 199L438 192L445 207L432 214Z"/>
+            <path d="M427 201L439 195M429 205L440 199"/>
+            <path d="M431 212L444 205Q454 213 463 211Q469 211 470 216L467 220L438 223L432 221Z" fill="currentColor"/>
+            <path d="M433 220Q454 221 470 214Q471 218 467 220Q454 224 433 224Z"/>
+            <path d="M443 215L452 214" stroke="white" stroke-width="1.3"/>
+            <path d="M349 130L382 128L387 138L399 145L384 170L370 164L360 176L330 157Z" fill="currentColor"/>
+            <path d="M371 161L366 157M378 132L351 158L360 166" stroke="white" stroke-width="1.4" fill="none"/>
+            <path d="M388 75L404 83L412 99L403 107L391 106L382 127L383 137Q371 138 363 134L341 133L350 120L358 104L348 93L365 84Z" fill="var(--blue)"/>
+            <path d="M388 76L394 83L401 82L398 86L383 81ZM349 129L376 112L363 127L379 124L383 136L359 132L341 133Z" stroke="none" fill="currentColor"/>
+            <path d="M354 122L378 106M373 96L386 93M387 94L382 100" fill="none" stroke-width="1.5"/>
+            <path d="M372 85Q381 89 375 99L361 106L354 90Z" fill="var(--blue)"/>
+            <path d="M356 91L330 102Q324 105 321 115L309 136L301 143L298 152L307 151L314 146L318 138L338 116L363 106Z"/>
+            <path d="M334 114L358 101L362 106L338 117L320 136L317 133Z" fill="currentColor" stroke="none"/>
+            <path d="M310 134L317 139L321 135L313 129Z" fill="var(--blue)"/>
+          </g>
+        </svg>
+      </section>
+      <section class="paper block" aria-labelledby="daily">
+        <div class="head"><h2 id="daily">每日跑量</h2><span class="note">公里</span></div>
+        <div class="plot-wrap" style="display:flex;flex:1;position:relative;isolation:isolate">
+          <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <ol class="plot" id="plot"></ol>
+        </div>
+      </section>
+      <section class="paper block runs" aria-labelledby="logs">
+        <div class="head"><h2 id="logs">训练记录</h2><span class="note" id="count"></span></div>
+        <div class="entries" id="entries"></div>
+      </section>
+    </div>
+    <div id="detail" class="grid detail-grid" hidden>
+      <section class="paper summary">
+        <div class="detail-copy">
+          <p class="detail-date" id="date"></p>
+          <h1 class="detail-name" id="title" tabindex="-1"></h1>
+          <p class="metric"><span class="numeral" id="distance"></span><span class="unit">公里</span></p>
+        </div>
+        <dl class="stats">
+          <div><dt>总用时</dt><dd id="duration"></dd></div>
+          <div><dt>平均配速</dt><dd><span id="average"></span><small>/公里</small></dd></div>
+          <div><dt>最快配速</dt><dd><span id="best"></span><small>/公里</small></dd></div>
+        </dl>
+        <svg class="place" viewBox="0 0 240 128" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use id="view"/></svg>
+      </section>
+      <section class="paper block splits" aria-labelledby="split-title">
+        <div class="head"><h2 id="split-title">分段配速</h2><span class="note">分/公里</span></div>
+        <table aria-labelledby="split-title">
+          <thead><tr><th scope="col">公里</th><th scope="col">配速</th><th scope="col">与平均配速相比</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+'use strict';
+// 并排预览的三个子页面共享浏览器会话历史。预览内各自保留一个返回点。
+const runNavigation = (() => {
+  if (window === window.top || window.name !== 'run-preview') return history;
+  let entry;
+  return {
+    pushState(state, title, url) {
+      entry = { url: location.href, state: history.state };
+      history.replaceState(state, title, url);
+    },
+    back() {
+      if (!entry) return;
+      history.replaceState(entry.state, '', entry.url);
+      entry = null;
+      window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+    }
+  };
+})();
+
+const previous = 12.0;
+const weekdays = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+const runs = [
+  {day:'08', time:'06:45', name:'滨河晨跑', splits:['5:48','5:39','5:40','5:32','5:31']},
+  {day:'10', time:'19:10', name:'灯塔折返', splits:['5:10','4:56','5:03']},
+  {day:'12', time:'07:30', name:'老港至海边植物园长距离训练', splits:['6:15','6:09','6:11','6:05','6:04','6:00','5:56','5:52']}
+];
+const byId = id => document.getElementById(id);
+const text = (id, value) => byId(id).textContent = value;
+const time = seconds => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+const title = value => value.replace('长距离训练', '<span class="tail">长距离训练</span>');
+for (const run of runs) {
+  run.seconds = run.splits.map(pace => {
+    const [minutes, seconds] = pace.split(':').map(Number);
+    return minutes * 60 + seconds;
+  });
+  run.km = run.seconds.length;
+  run.total = run.seconds.reduce((sum, seconds) => sum + seconds, 0);
+  run.avg = Math.round(run.total / run.km);
+  run.best = Math.min(...run.seconds);
+  run.date = '12月' + Number(run.day) + '日';
+}
+const total = runs.reduce((sum, run) => sum + run.km, 0);
+const topKm = Math.max(...runs.map(run => run.km));
+text('km',total.toFixed(1));
+text('increase', ((total - previous) * 100 / previous).toFixed(1) + '%');
+text('baseline', '上周 ' + previous.toFixed(1) + ' 公里');
+text('diff', '多跑 ' + (total - previous).toFixed(1) + ' 公里');
+text('count', '共 ' + runs.length + ' 次');
+
+weekdays.forEach((day, i) => {
+  const run = runs.find(item => Number(item.day) === i + 7);
+  const item = document.createElement('li');
+  const distance = run ? run.km.toFixed(1) + ' 公里' : '休息';
+  item.setAttribute('aria-label', '12月' + (i + 7) + '日，' + day + '，' + distance);
+  const bar = run ? '<div class="bar"><b>' + run.km.toFixed(1) + '</b></div>' : '<span class="rest">休息</span>';
+  if (run) {
+    item.dataset.active = run.day;
+    item.style.setProperty('--distance', (run.km / topKm * 100) + '%');
+    item.style.setProperty('--step', 100 / run.km + '%');
+  }
+  item.innerHTML = '<div class="column" aria-hidden="true">' + bar + '</div><span class="weekday" aria-hidden="true">' + day + '</span>';
+  byId('plot').append(item);
+});
+for (const run of runs) {
+  const link = document.createElement('a');
+  link.className = 'run';
+  link.href = '#run-' + run.day;
+  link.dataset.run = run.day;
+  link.setAttribute('aria-label',run.name + '，' + run.date + ' ' + run.time + '，' + run.km + ' 公里，查看分段配速');
+  link.innerHTML = '<svg class="thumb" viewBox="56 0 128 128" aria-hidden="true"><use href="#scene' + run.day + '"/></svg>' +
+    '<span class="row-text"><span class="run-name">' + title(run.name) + '</span>' +
+    '<span class="meta"><span>' + run.date + ' ' + run.time + '</span><span class="pace">' + time(run.avg) + ' /公里</span></span></span>' +
+    '<span class="data">' + run.km.toFixed(1) + '<small>公里</small></span>' +
+    '<svg class="icon arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4L13 10L7 16"/></svg>';
+  const bar = document.querySelector('[data-active="' + run.day + '"]');
+  link.addEventListener('pointerenter', () => bar.classList.add('focus'));
+  link.addEventListener('pointerleave', () => bar.classList.remove('focus'));
+  link.addEventListener('focus', () => bar.classList.toggle('focus', link.matches(':focus-visible')));
+  link.addEventListener('blur', () => bar.classList.remove('focus'));
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    history.replaceState({y:scrollY,day:run.day},'');
+    runNavigation.pushState({detail:true},'',link.hash);
+    navigate();
+  });
+  byId('entries').append(link);
+}
+function showRun(run) {
+  text('date','2026年' + run.date + ' ' + weekdays[Number(run.day) - 7] + ' · ' + run.time);
+  byId('title').innerHTML = title(run.name);
+  text('distance',run.km.toFixed(1));
+  text('duration',time(run.total));
+  text('average',time(run.avg));
+  text('best',time(run.best));
+  byId('view').setAttribute('href','#scene' + run.day);
+  const maxChange = Math.max(...run.seconds.map(s => Math.abs(s - run.avg)), 1);
+  const rows = byId('rows');
+  rows.style.setProperty('--row-height',100 / run.km + '%');
+  rows.innerHTML = run.seconds.map((seconds,index) => {
+    const difference = run.avg - seconds;
+    const state = difference > 0 ? 'faster' : difference < 0 ? 'slow' : 'same';
+    const words = difference === 0 ? '持平' : (difference > 0 ? '快 ' : '慢 ') + Math.abs(difference) + ' 秒';
+    const size = (Math.abs(difference) / maxChange * 50).toFixed(2);
+    return '<tr><th scope="row">' + (index + 1) + '</th><td class="' + (run.best === seconds ? 'fastest' : '') + '">' + time(seconds) +
+      '</td><td><div class="delta ' + state + '"><span class="scale" aria-hidden="true"><i style="--size:' + size + '%"></i></span>' +
+      '<span class="change">' + words + '</span></div></td></tr>';
+  }).join('');
+}
+const back = document.querySelector('[data-back]');
+const root = document.documentElement;
+const motion = window.matchMedia('(prefers-reduced-motion:no-preference)');
+history.scrollRestoration = 'manual';
+let sequence = 0;
+function navigate(initial = false) {
+  const run = runs.find(item => location.hash === '#run-' + item.day);
+  const state = history.state || {};
+  const current = ++sequence;
+  root.classList.toggle('return',!run);
+  const paint = () => {
+    if (current !== sequence) return;
+    if (run) showRun(run);
+    text('section',run ? '训练详情' : '跑步周报');
+    document.title = (run ? run.name : '跑步周报') + ' · 潮汐跑记';
+    byId('period').hidden = Boolean(run);
+    byId('report').hidden = Boolean(run);
+    byId('detail').hidden = !run;
+    back.hidden = !run;
+    if (!initial) {
+      const target = run ? byId('title') : document.querySelector('[data-run="' + state.day + '"]') || document.querySelector('#report h1');
+      target.focus({preventScroll:true});
+    }
+    window.scrollTo(0,run ? 0 : state.y || 0);
+  };
+  if (initial || !motion.matches) return paint();
+  if (document.startViewTransition) {
+    document.startViewTransition(paint);
+  } else {
+    paint();
+    const pane = byId(run ? 'detail' : 'report');
+    pane.classList.add('enter');
+    pane.addEventListener('animationend', () => pane.classList.remove('enter'), {once:true});
+  }
+}
+function goBack() {
+  if (history.state?.detail) runNavigation.back();
+  else {
+    history.replaceState({},'',location.href.split('#')[0]);
+    navigate();
+  }
+}
+back.addEventListener('click',goBack);
+window.addEventListener('popstate',()=>navigate());
+window.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && !back.hidden && !event.repeat) goBack();
+});
+navigate(true);
+</script>
+</body>
+</html>

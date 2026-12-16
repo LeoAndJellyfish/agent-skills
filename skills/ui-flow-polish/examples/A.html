@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8fafb">
+<title>跑步周报 · 潮汐跑记</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8fafb;
+  --panel: #fff;
+  --ink: #102c49;
+  --muted: #526779;
+  --blue: #0957cc;
+  --line: #dce6ec;
+  --border: 1px solid var(--line);
+  --ease: cubic-bezier(.22,.72,.18,1);
+  --num: 'Arial', 'Helvetica Neue', sans-serif;
+  --font: 'Arial', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, p, h1, h2, dl, dd, ol, figure { margin: 0 }
+html { scroll-padding-block: 1rem }
+@media (min-width: 51rem) { html { scrollbar-gutter: stable } }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 1rem/1.5 var(--font);
+  font-variant-numeric: tabular-nums; overflow-wrap: break-word;
+  padding: env(safe-area-inset-top, 0px) max(1rem, env(safe-area-inset-right, 0px))
+           max(1.2rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+}
+h1, h2, .name { text-wrap: balance }
+h1, h2, strong, b { font-weight: 700 }
+svg { display: block }
+a, button { font: inherit; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
+button { background: none; border: 0; padding: 0; cursor: pointer }
+button, a { min-block-size: 44px; min-inline-size: 44px }
+:where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+.visually-hidden, .art-library {
+  position: absolute; inline-size: 1px; block-size: 1px; margin: -1px;
+  clip-path: inset(50%); overflow: clip; white-space: nowrap;
+}
+.frame { max-inline-size: 70rem; margin-inline: auto; container: app / inline-size }
+.mast, .identity, .date, .back, .delta, .section-title, .best { display: flex; align-items: center }
+.mast {
+  min-block-size: clamp(4.25rem, 2.8rem + 4cqi, 6rem);
+  justify-content: space-between; gap: .6rem;
+  padding-block: .65rem; flex-wrap: wrap;
+}
+.identity { gap: .6rem; font-weight: 800; font-size: clamp(1.12rem, .95rem + .62cqi, 1.42rem); letter-spacing: .025em }
+.logo { inline-size: 1.72em; block-size: 1.5em }
+.identity :is(h1, .subtitle) {
+  border-inline-start: 1px solid #cad8df; margin-inline-start: .65rem; padding-inline-start: 1.2rem;
+  font-weight: 500; font-size: .95rem; line-height: 1.35; letter-spacing: .04em; color: var(--muted);
+}
+.date { gap: .6rem; color: #334d64; font: 500 clamp(.86rem,.75rem + .4cqi,1.03rem)/1.4 var(--num); letter-spacing: .025em }
+.date svg, .back svg { inline-size: 1.2em; block-size: 1.2em }
+.hero {
+  position: relative; isolation: isolate; background: #deeffc;
+  border-radius: clamp(1rem,.7rem + 1cqi,1.45rem);
+  min-block-size: max(15.75rem, 27cqi); display: flex; align-items: center;
+  padding: 1.7rem 4.6cqi;
+}
+.mural { position:absolute; inset:0; inline-size:100%; block-size:100%; z-index:-1; border-radius:inherit }
+.mobile-mural { display:none }
+.summary { display: flex; align-items: flex-start; flex-direction: column; gap: clamp(.4rem, 1cqi, .8rem) }
+.summary h2 { font-size: clamp(1rem, .84rem + .6cqi, 1.28rem); letter-spacing: .065em }
+.total { display:flex; align-items:baseline; gap:.8rem; line-height:1 }
+.total strong { font: 700 clamp(4.5rem, 2.7rem + 6.9cqi, 7.6rem)/.99 var(--num); letter-spacing: -.067em; margin-inline-start: -.055em }
+.total span { font-size:clamp(1.05rem, .86rem + .72cqi, 1.35rem); font-weight: 700 }
+.delta { gap:.75rem; color: #38556c; font-size:clamp(.9rem, .76rem + .34cqi, 1rem); line-height: 1.5; flex-wrap: wrap }
+.gain { display: inline-flex; align-items: center; gap:.35rem; font-weight:700; color:#044aa5 }
+.gain svg { inline-size: 1.15em; block-size: 1.15em }
+.gain .percentage { font-size: .92em }
+.summary, .total { max-inline-size: 100% }
+.overview, .detail {
+  display:grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(1rem,2cqi,1.5rem); margin-block-start: clamp(1rem,2cqi,1.5rem);
+}
+.box {
+  background: var(--panel); border-radius: clamp(1rem,.75rem + .7cqi,1.3rem);
+  padding: clamp(1.2rem, 2.45cqi, 1.75rem); box-shadow: 0 3px 8px #14315a04, 0 1px 2px #14315a04;
+  border:1px solid #e3eaef;
+}
+.section-title { justify-content: space-between; gap: .5rem; flex-wrap:wrap }
+.section-title h2 { font-size: clamp(1.1rem,.99rem + .5cqi,1.3rem); line-height: 1.5; letter-spacing: .025em }
+.caption { color:var(--muted); font-size:.875rem }
+.chart { display:flex; flex-direction:column }
+.plot {
+  position:relative; flex:auto; display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+  margin: 3rem .05rem 2.1rem 1.85rem; min-block-size: 10rem;
+}
+.grid-line { position:absolute; inset-inline:0; bottom:var(--axis); border-block-end:1px dashed #dce5eb }
+.grid-line:nth-child(5) { border-block-end: var(--border) }
+.grid-line span { position:absolute; right:calc(100% + .95rem); transform:translateY(-50%); font:500 .82rem/1 var(--num); color:var(--muted) }
+.column { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; position:relative }
+.weekday { position:absolute; inset-block-start: calc(100% + .75rem); font-size:.88rem; color:var(--muted); white-space:nowrap }
+.value { position:absolute; bottom:calc(var(--percent) + .45rem); font:700 1.05rem/1 var(--num); color: #17417b }
+.value.rest { font:400 .8rem/1.2 var(--font); color: #5c7285; bottom: .62rem }
+.water {
+  position:absolute; bottom:0; block-size:var(--percent);
+  inline-size:min(60%,2.6rem); border-radius:.44rem .44rem .12rem .12rem;
+  background:linear-gradient(to top,#135be1,#2982f7); overflow:clip;
+}
+.water svg { inline-size:100%; block-size:.86rem }
+.records { container: journal / inline-size; padding-block-end: .5rem }
+.run-list { padding:0; list-style:none; margin-block-start:.55rem }
+.run-list li + li { border-block-start: var(--border) }
+.run {
+  display:grid; align-items:center; grid-template-columns:4.9rem minmax(0,1fr) auto 1.1rem;
+  gap:clamp(.65rem, 3.3cqi, 1.15rem); padding:1rem .35rem; margin-inline:-.35rem;
+  border-radius:.75rem; transition:background-color .15s;
+}
+.route-picture {
+  width:100%; aspect-ratio: 1.4; border-radius:.68rem; background:#dcedf7;
+}
+.name { font-weight:700; font-size:1rem; line-height:1.45 }
+.phrase { display:inline-block; max-inline-size:100%; text-wrap:wrap }
+.run-copy, .result { display:grid; align-content:center; gap:.3rem; min-inline-size:0 }
+.meta, .pace { color:var(--muted); font-size:.84rem; line-height:1.45 }
+.meta { display:flex; align-items:center; gap:.25rem .55rem; flex-wrap:wrap }
+.result { text-align:end; white-space:nowrap }
+.distance { font-size: .82rem; line-height:1.28 }
+.distance b { font-size:1.18rem; letter-spacing:-.03em }
+.arrow { color:#5e7487; inline-size:100%; block-size:auto }
+.back {
+  color:var(--blue); font-weight:700; font-size: .96rem;
+  padding-inline:.75rem; margin-inline-end:-.5rem; gap:.48rem; border-radius:.65rem;
+}
+.detail { grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr); align-items:start; margin-block-start: 0 }
+.postcard { display:flex; flex-direction:column }
+.cover { inline-size:100%; aspect-ratio:1.82; border-radius:1.3rem; background:#deeffc }
+.details-copy { padding:1.65rem .25rem 0 }
+.details-copy h1 { font-size:clamp(1.45rem,1rem + .9cqi,1.85rem); line-height:1.42; margin-block-end:.5rem }
+.details-copy .meta { font-size:.97rem }
+.stats {
+  display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:.5rem; padding-block-start:1.35rem;
+  border-block-start:var(--border); margin-block-start:1.45rem;
+}
+.stats dt { color:var(--muted); font-size: .86rem; margin-block-end:.35rem }
+.stats dd { font:700 clamp(1.5rem,1rem + 1.15cqi,1.92rem)/1.25 var(--num); letter-spacing:-.035em }
+.best { gap:.35rem; color:#084eaf; font-weight:600; font-size:.88rem }
+.best svg { inline-size:1.1em; block-size:1.1em }
+.splits { container: times / inline-size }
+table { border-collapse:separate; border-spacing:0; inline-size:100%; margin-block-start:.85rem; text-align:left; white-space:nowrap }
+th, td { padding:.8rem 0 }
+thead { position:sticky; inset-block-start:0; background:var(--panel); z-index:1 }
+thead th { border-block-end:var(--border); color:var(--muted); font-size:.85rem; font-weight:500; padding-block:.7rem }
+th:first-child { width:13% }
+th:nth-child(2) { width:20% }
+th:last-child, td:last-child { text-align:end; width:20% }
+tbody th { font-size:.91rem; font-weight:500; color:var(--muted) }
+tbody tr+tr > * { border-block-start:1px solid #edf1f5 }
+td:nth-child(2) { font:700 1.15rem/1.5 var(--num) }
+td:last-child { color:#2c485f; font-size:.94rem }
+.deviation { display:flex; align-items:center; gap:1rem; font-size:.85rem; color:var(--muted) }
+.deviation b { display:block; inline-size:4em; font-weight:500 }
+.scale { inline-size:55%; height:.62rem; border-radius:.2rem; position:relative; background:#f1f5f8 }
+.scale::before { content:""; position:absolute; inset-block:-.22rem; left:50%; inline-size:1px; background:#9db2c3 }
+.scale i { position:absolute; inset-block:0; left:50%; inline-size:var(--width); background:#e68c54; border-radius:0 .16rem .16rem 0 }
+.fast .scale i { right:50%; left:auto; background:#2474ec; border-radius:.16rem 0 0 .16rem }
+.fast b { color:#0a56bb }
+.quickest td:nth-child(2), .quickest th { color:#0753c3; font-weight:700 }
+@container journal (inline-size < 28rem) {
+  .run { grid-template-columns:4rem minmax(0,1fr) auto .95rem; gap:.72rem }
+  .name { font-size:.95rem }
+  .meta, .pace { font-size:.79rem }
+}
+@container journal (inline-size < 23rem) {
+  .run { grid-template-columns:3.3rem minmax(0,1fr) auto .86rem; gap:.52rem; padding-block:.86rem }
+  .route-picture { aspect-ratio:1.08; border-radius:.56rem }
+  .distance b { font-size:1.09rem }
+  .result, .run-copy { gap:.2rem }
+  .meta { gap:.1rem .32rem }
+  .meta, .pace, .distance { font-size:.76rem }
+}
+@container journal (inline-size < 19rem) {
+  .run { grid-template-columns:2.82rem minmax(0,1fr) auto .8rem; gap:.4rem }
+  .name { font-size:.88rem }
+  .meta .day-text { display:none }
+}
+@container times (inline-size < 28rem) {
+  .deviation { gap:.4rem; font-size:.78rem }
+  .scale { width:48% }
+  thead th { font-size:.77rem }
+  tbody th, td:last-child { font-size:.86rem }
+  td:nth-child(2) { font-size:1.02rem }
+  th, td { padding-block:.68rem }
+}
+@container times (inline-size < 15rem) {
+  .scale { display:none }
+  th:nth-child(2) { width:26% }
+  th:first-child { width:18% }
+}
+@container app (inline-size < 56rem) {
+  .overview { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr) }
+  .hero { min-block-size:14rem; padding:1.55rem 3.75cqi }
+  .delta { font-size:.9rem; gap:.55rem }
+  .plot { margin: 2.65rem 0 1.95rem 1.15rem }
+  .grid-line span { right:calc(100% + .58rem) }
+  .weekday { font-size:.8rem }
+  .stats dt { font-size:.76rem }
+}
+@container app (inline-size < 47rem) {
+  .overview, .detail { grid-template-columns:minmax(0,1fr) }
+  .overview { gap:1rem }
+  .hero { min-block-size:13.375rem; padding:1.32rem 4.6cqi }
+  .summary { gap:.45rem }
+  .total strong { font-size:clamp(3.55rem,1.4rem + 8.6cqi,4.6rem) }
+  .total { gap:.52rem }
+  .delta { align-items:flex-start; flex-direction:column; gap:.45rem }
+  .box { padding:1.08rem 1.18rem }
+  .plot { min-block-size:clamp(5.9rem, 13cqi, 8rem); margin:2.15rem 0 1.75rem 1.2rem }
+  .water { inline-size:min(60%,2rem); border-radius:.3rem .3rem .1rem .1rem }
+  .water svg { block-size:.6rem }
+  .value { font-size:.88rem; bottom:calc(var(--percent) + .32rem) }
+  .value.rest { font-size:.73rem; bottom:.45rem }
+  .grid-line span { font-size:.75rem }
+  .minor { display:none }
+  .weekday { inset-block-start:calc(100% + .52rem) }
+  .records { padding-block-end:.25rem }
+  .run-list { margin-block-start:.2rem }
+  .cover { aspect-ratio:3; border-radius:1rem }
+  .details-copy { padding-block-start:1.05rem }
+  .details-copy .meta { font-size:.84rem }
+  .stats { padding-block-start:1rem; margin-block-start:.9rem; gap:.45rem }
+  .stats dt { font-size:.79rem }
+  .details-copy h1 { margin-block-end:.25rem }
+  .best { font-size:.8rem }
+}
+@container app (inline-size < 39rem) {
+  .desktop-mural { display:none }
+  .mobile-mural { display:block }
+  .hero { min-block-size:clamp(12.6rem,53cqi,16rem); align-items:flex-start; padding-block:clamp(1.32rem,5.3cqi,2rem) }
+  .summary { gap:.38rem }
+  .total strong { font-size:clamp(3.22rem,1.62rem + 9cqi,4.6rem) }
+  .delta { font-size:clamp(.8rem,.66rem + .63cqi,.93rem); gap:.32rem }
+  .gain { gap:.24rem }
+  .total span { font-size:.95rem }
+  .identity :is(h1, .subtitle) { margin-inline-start:.3rem; padding-inline-start:.8rem; font-size:.88rem }
+  .identity { gap:.35rem }
+  .caption { font-size:.8rem }
+}
+@container app (inline-size < 25.75rem) {
+  .identity :is(h1, .subtitle) {
+    position:absolute; margin:-1px; padding:0; clip-path:inset(50%); inline-size:1px; block-size:1px;
+    overflow:clip; white-space:nowrap;
+  }
+  .date { gap:.38rem; font-size:.8rem }
+  .box { padding:1rem }
+  .records { padding-block-end:.28rem }
+  .cover { aspect-ratio:2.5 }
+  .stats dt { font-size:.72rem }
+  .stats dd { font-size:1.37rem }
+  .overview, .detail { gap:.85rem }
+  .overview { margin-block-start:.85rem }
+  .section-title h2 { font-size:1.04rem }
+}
+@container app (inline-size < 20rem) {
+  .date svg { display:none }
+  .date { font-size:.75rem }
+  .box { padding-inline:.8rem }
+  .hero { padding-inline:.85rem; min-block-size:11.6rem }
+  .total strong { font-size:2.95rem }
+  .total span { font-size:.82rem }
+  .delta { font-size:.77rem }
+  .details-copy h1 { font-size:1.28rem }
+  .stats dt { font-size:.7rem }
+  .stats dd { font-size:1.23rem }
+}
+@container app (inline-size < 21.25rem) {
+  .gain .percentage { position:absolute; inline-size:1px; block-size:1px; clip-path:inset(50%); overflow:clip }
+}
+@container app (inline-size < 19rem) {
+  .details-copy h1 { font-size:1.2rem }
+}
+@media (hover:hover) {
+  .run:hover, .back:hover { background:#eff6ff; color:var(--blue) }
+  .run:hover .arrow { color:var(--blue) }
+}
+.run:active, .back:active { background:#dfedff }
+.selected .route-picture, .cover { view-transition-name:landscape }
+.mast { view-transition-name:header }
+@media (prefers-reduced-motion:no-preference) {
+  .arrow { transition:transform .22s var(--ease) }
+  .run { transition:background-color .16s, transform .16s var(--ease) }
+  .run:active { transform:scale(.99) }
+  @media (hover:hover) { .run:hover .arrow { transform:translateX(2px) } }
+  ::view-transition-group(landscape) { animation-duration:.36s; animation-timing-function:var(--ease) }
+  ::view-transition-old(landscape), ::view-transition-new(landscape) { height:100%; object-fit:cover; animation-duration:.32s }
+  ::view-transition-old(root) { animation: .17s ease-out both fade-out }
+  ::view-transition-new(root) { animation: .29s var(--ease) .05s both arrive }
+  .returning::view-transition-new(root) { animation-name:recede }
+  @keyframes fade-out { to {opacity:0} }
+  @keyframes arrive { from {opacity:0; transform:translateY(10px)} }
+  @keyframes recede { from {opacity:0; transform:translateY(-8px)} }
+}
+@media (forced-colors:active) {
+  .mural, .water svg { display:none }
+  .water, .scale i { background:CanvasText }
+  .hero, .box { outline:1px solid CanvasText }
+}
+</style>
+</head>
+<body>
+<!-- 场景采用可复用的局部坐标，手机端单独安排人物、海平线和文字留白。 -->
+<svg class="art-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#83c8f6"/><stop offset=".54" stop-color="#c9ebff"/><stop offset="1" stop-color="#fff4d8"/>
+  </linearGradient>
+  <linearGradient id="bay" x2=".15" y2="1">
+    <stop stop-color="#77d6ea"/><stop offset=".31" stop-color="#30b1e2"/><stop offset="1" stop-color="#0757b9"/>
+  </linearGradient>
+  <linearGradient id="sea-fog"><stop stop-color="#e4f2ff"/><stop offset=".24" stop-color="#e4f2ff"/><stop offset=".41" stop-color="#e4f2ff" stop-opacity=".92"/><stop offset=".59" stop-color="#e4f2ff" stop-opacity=".1"/><stop offset=".67" stop-color="#e4f2ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sea-haze"><stop stop-color="#e4f2ff"/><stop offset=".27" stop-color="#e4f2ff"/><stop offset=".46" stop-color="#e4f2ff" stop-opacity=".95"/><stop offset=".61" stop-color="#e4f2ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffd37a"/><stop offset="1" stop-color="#ff964d"/></linearGradient>
+  <linearGradient id="lane" x2="0" y2="1"><stop stop-color="#ffca8b"/><stop offset="1" stop-color="#ffa971"/></linearGradient>
+  <linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#ff9693"/><stop offset=".63" stop-color="#ffe2a5"/><stop offset="1" stop-color="#f66041"/></linearGradient>
+  <linearGradient id="twilight" x2="0" y2="1"><stop stop-color="#152970"/><stop offset=".63" stop-color="#425fc3"/><stop offset="1" stop-color="#a9dfed"/></linearGradient>
+  <linearGradient id="night-sea" x2="0" y2="1"><stop stop-color="#238cbc"/><stop offset="1" stop-color="#112768"/></linearGradient>
+  <linearGradient id="beam"><stop stop-color="#fff3be" stop-opacity="0"/><stop offset="1" stop-color="#fffbd2" stop-opacity=".92"/></linearGradient>
+  <pattern id="ripples" width="144" height="39" patternUnits="userSpaceOnUse">
+    <path d="M4 7h36l-15 2zM88 11h32l-9 1zM45 20h42l-21 2zM128 26h14l-5 1zM0 35h33l-15 1zM78 32h19l-4 1z" fill="#a2ebfc"/>
+    <path d="M56 4h19l-8 1zM0 18h17l-8 2zM110 22h21l-8 2zM22 26h47l-19 2zM95 37h30l-10 1z" fill="#effdff"/>
+  </pattern>
+  <pattern id="fence" width="103" height="82" patternUnits="userSpaceOnUse">
+    <path d="M6 3v79h8V3Z" fill="#193f6b"/><path d="M6 4v78h2V4Z" fill="#fff6dc"/>
+  </pattern>
+  <g id="clouds" fill="#fff" opacity=".87">
+    <path d="M0 48C35 45 41 46 78 34l31-6c18-2 30-18 46-17 16 1 11 6 32 4 39-4 36 4 60 9l27 5 34 4 42 3-88 1-40-3-27 2-84 2-26 6z"/>
+    <path d="M138 47h40l27-4 68-2-46 6zM311 40l53-1-16 4z"/>
+  </g>
+  <g id="gull" fill="#18436f">
+    <path d="M0 1Q8-1 14 6Q19 0 29 0Q20 2 14 10 10 4 0 1Z"/>
+  </g>
+  <g id="sail">
+    <path fill="#ffffef" d="M21 0v32H1Zm2 10 13 22H23z"/>
+    <path fill="#143e76" d="M0 34h38l-6 5H7Z"/><path fill="#fff5cf" d="M4 42h28l-14 2z"/>
+  </g>
+  <g id="beacon">
+    <path d="M4 121h92L86 111 68 109 63 101 17 99Z" fill="#244b73"/>
+    <path d="M26 114 35 40H66L77 114Z" fill="#fff7e0"/>
+    <path d="M56 41H66L77 114H62Z" fill="#bfced0"/>
+    <path d="M33 57H69L72 76H31ZM28 98H75L77 114H26Z" fill="#fc5438"/>
+    <path d="M58 57H69L72 76H59ZM61 98H75L77 114H62Z" fill="#cf3541"/>
+    <path d="M41 114v-11q4-8 9 0v11ZM43 91v-8h5v8ZM44 70v-8h5v8ZM45 53v-7h5v7Z" fill="#143359"/>
+    <path d="M30 36H71L66 43H35Z" fill="#183963"/><path d="M39 19h23v17H39Z" fill="#fff1af"/>
+    <path d="M36 20Q38 10 50 8Q64 10 66 20Z" fill="#f9462e"/>
+    <g stroke="#14335f" stroke-linejoin="round" fill="none">
+      <path stroke-width="2.4" d="M34 20h33M50 8V1M39 20v16m23 0V20M49 20v16M27 36h47"/>
+      <path stroke-width="1.6" d="M29 36V27H72V36M34 27v9m33-9v9M44 27v9m12-9v9"/>
+    </g>
+    <circle cx="50" cy="1" r="2" fill="#183963"/>
+  </g>
+  <g id="point">
+    <g transform="translate(107 -115)"><use href="#beacon"/></g>
+    <path fill="#163f64" d="M0 24l15-4 12-8 21 3 18-9 23-3 23-11 50 4 12-5 37 7 18-4 21 9 42 6 28 20H0Z"/>
+    <path d="M19 23 31 17 48 18 64 11 55 21 75 18 93 8l20-5-8 12L83 18 74 28ZM125 0l31 1 25-1-3 4-16 3-12-2-11 6-31 4zm59 2 22 4 20 16-35-8-17 3z" fill="#487d8c"/>
+    <path fill="#0e3157" d="M72 26l27-3 11-4 23 3 1 5 29-10 33 8 22-13 60 10v10H90Z"/>
+    <path fill="#d0f4f8" d="M0 25 111 27 42 29ZM111 31h164l-58 3h-43Z"/>
+  </g>
+  <g id="spray">
+    <path d="M0 20Q40 28 94 13L128 2l-9 7 26-6-18 7 34-5-15 6 34 2-16 4 60 3-86 1L78 29 0 33Z" fill="#a3edfa"/>
+    <path d="M14 27 59 24 83 18l29-6-5 5 47-8-16 4 49 2-49 3-39 7-42 2Z" fill="#f6ffff"/>
+  </g>
+  <g id="tide">
+    <path fill="url(#sky)" d="M0 0h1200v193H0z"/>
+    <path fill="url(#bay)" d="M0 181h1200v115H0z"/>
+    <path fill="#5c9fca" d="M0 170 324 151 460 124 509 136 545 132 566 139 575 135 616 158 650 166 671 176 725 181H0Z"/>
+    <path fill="#316ea1" d="M0 181 361 143 504 162 522 159 553 168 589 172 603 177 645 181Z"/>
+    <path fill="#75b2d6" d="M776 181 803 178 846 166 867 160 877 161 899 144 929 138 955 143 975 140 989 143 1005 138 1015 141 1041 132 1053 133 1083 144 1152 105 1200 101V181Z"/>
+    <path fill="#3a80ae" d="M856 181 899 174 944 155 957 156 987 152 1008 162 1064 156 1142 134 1152 137 1200 112V181Z"/>
+    <path d="M0 181h1200v112H0z" fill="url(#ripples)" opacity=".85"/>
+    <path d="M416 182h460l-190 3zM517 194h120l-40 2zM668 192h80l-34 3zM689 199h148l-63 2zM888 210h157l-116 2z" fill="#f7fdfd"/>
+    <use href="#spray" transform="translate(435 200) scale(1.1 .75)"/>
+    <use href="#spray" transform="translate(772 221) scale(1.6 .93)"/>
+    <use href="#spray" transform="translate(983 195) scale(1 .75)"/>
+    <path fill="#1679c9" d="m418 249 246-3 78 5 90-1 185 11 183-2v15H418Z"/>
+    <path fill="#d8f7fc" d="M678 261 905 266 831 269 645 265ZM550 235l107-3-54 6Z"/>
+  </g>
+  <g id="path">
+    <path fill="url(#lane)" d="M0 272h1200v48H0Z"/>
+    <path fill="#f9825f" d="M0 276h1200v10H0ZM0 300l1200-7v7H0ZM438 320l762-5v5Z"/>
+    <path fill="#fff5e1" d="M0 273h1200v4H0ZM0 298l1200-10v6H0Z"/>
+    <path fill="url(#fence)" transform="translate(0 211)" d="M0 3h1200v61H0Z"/>
+    <path fill="#143961" d="M0 211h1200v7H0ZM0 240h1200v3H0ZM0 271h1200v3H0Z"/>
+    <path fill="#fff9de" d="M0 210h1200v2H0ZM0 239h1200v1H0Z"/>
+    <path d="M726 277h224l-27 5-193 2-88-3Z" fill="#2e4265" opacity=".85"/>
+  </g>
+  <g id="grass">
+    <path fill="#17486a" d="M0 82q18-14 32-10L9 60l31 8-16-22 28 19Q36 35 44 19q7 32 20 39L52 26l17 24q-13-30 1-46 3 35 11 44l5-33 7 34 11-29-9 50 27-25-5 38Z"/>
+    <path fill="#369594" d="M21 84 0 72l29 3-9-8 24 9-6-12 17 12Q43 48 53 46q6 24 14 32L61 49q10 6 14 23l19-21-5 16 33-8-12 25Z"/>
+  </g>
+  <!-- 向右迈步的跑者 -->
+  <g id="runner">
+    <!-- 远侧手臂和后腿 -->
+    <path fill="#bf5f42" d="m146 53q12-2 18 11l25 31 26-27 2-14 4-4 2 7 10-5 4 3-3 10-10 10q-11 22-27 37-7 5-14 1l-42-33Z"/>
+    <path fill="#ffaf71" d="M188 97 218 67l2-15q4-4 4 5l9-5 4 3-2 8-10 9-17 20-17 10Z"/>
+    <path fill="#242e4e" d="m209 73 12 8 5-7-11-7Z"/>
+    <path fill="#d97a50" d="m106 136 33 10-40 57q-4 7-12 5l-66-18 4-17 55 8Z"/>
+    <path fill="#a84b3f" d="m96 151 30 13-7 12-25-9-6 21-35 0-24-6-3-9 54 8Z"/>
+    <path fill="#fff6db" d="m48 176-4 21-24-6-2-18Z"/>
+    <path fill="#315078" d="m37 174 4 1-4 19-4-1Zm-6 0 2 0-4 18-3-1Z"/>
+    <path fill="#fc5636" d="m29 168-6 18q-3 3 2 10l-5 16q-2 15-15 13l-1-7 3-15-3-22q0-13 6-16Z"/>
+    <path fill="#fff5e3" d="M14 165Q10 173 12 185L15 205 10 225H5L4 197 2 183Q0 174 8 164Z"/>
+    <path fill="#152d4c" d="M7 164q-7 12 0 35v25H4l-1-21q-8-24 1-40ZM24 176l-4 13-6 7 1-14Z"/>
+    <path fill="#111f40" d="M106 115 92 144l-13 21 35 18 23-31 5-28Z"/>
+    <!-- 近侧前腿 -->
+    <path fill="#ffab6c" d="m132 129 65 24q11 4 12 16l20 66-16 6q-4-15-19-35-10-12-10-27-29-5-64-20Z"/>
+    <path fill="#ce6545" d="m133 154 59 16q-4 20 7 34l18 30-4 7-24-32q-6-13-5-30-31-5-64-20Z"/>
+    <path fill="#ffe0ab" d="m160 143 32 11q15 4 15 13l2 10-6-12-14-8-23-5Z"/>
+    <path fill="#fff8e4" d="m199 218 22-9 11 28-20 6Z"/>
+    <path fill="#28476c" d="m201 222 22-9 1 4-21 8Zm4 7 21-9 1 2-21 10Z"/>
+    <path fill="#fd4c2f" d="M207 234q8-4 15 0l10-8 6 9 16 10 16 5q5 4 0 10l-25 0-18-5H211q-6-7-4-21Z"/>
+    <path fill="#fff7df" d="M208 246q14 1 25 5 25 8 39-1l1 9-13 4H240l-18-6h-12Z"/>
+    <path fill="#132e52" d="m209 254 14 1 21 5h19l10-5q-1 6-6 7-4 4-27 0l-22-4h-8Zm13-12 19-3 10 6-15-1-9 3Z"/>
+    <path fill="none" stroke="#fff4e0" stroke-width="2" d="m231 232 9 5m-6-1 8 6m-9-13q6-12 11-7t-9 8q18-4 17 0t-15 1"/>
+    <!-- 短裤 -->
+    <path fill="#0d2649" d="M105 107 145 113l6 9 22 18-11 28-31-7-24-8q-23-10-2-46Z"/>
+    <path fill="#224978" d="m110 118 15 3-16 17 15 10 42 12-4 8-40-8-20-10q-9-11 8-32Z"/>
+    <path fill="#fff5d9" d="m118 116 5 1-10 16 6 8 48 17-1 3-49-17-9-11Z"/>
+    <path fill="#ff733d" d="m90 162-2 4 21 11 3-4Z"/>
+    <!-- 马尾、脖颈、头部和护目镜 -->
+    <path fill="#102543" d="m152 10-12 1Q132-3 111 2 103 1 84 13t-34 6q15 9 33 3-6 5-19 6 19 7 40-5 19-11 33 2Z"/>
+    <path fill="#28456e" d="M135 13Q123 2 104 11L83 23Q99 7 112 6t23 7Z"/>
+    <path fill="#ffb275" d="m146 32 34-13 2 12 5 5-5 3-3 10q-2 3-12-1l-8 15-23-11Z"/>
+    <path fill="#d26443" d="M145 32 169 46l-8 9-3 7-21-8Z"/>
+    <path fill="#0d2748" d="M147 40q-13-4-11-17 3-22 27-20 21-1 22 17l-20 7-6 9-4-6-2 10Z"/>
+    <path fill="#315478" d="M139 24q3-16 21-19l-11 7 11-2-17 10Z"/>
+    <path fill="#fd4828" d="m135 9 5-1 3 15-6-1Z"/>
+    <path fill="#fc5131" d="M145 17q23-8 35 1l18 5-6 3-28-3-17 2Z"/>
+    <path fill="#172f4e" d="M161 26q15 1 25 0l-3 7-9 2-4-6-11-1Z"/>
+    <path fill="#56c5e6" d="m174 28 10-1-4 2-5 3Z"/>
+    <path fill="#ffae76" d="M162 27q-9-5-6 5t7 1Z"/>
+    <!-- 运动背心与近侧摆臂 -->
+    <path fill="#ff4c2c" d="m136 46 14 6 10 2q-3 10 8 19 8 11-1 19l-16 20 3 13q-22-2-58-13l12-10-5-5 9-3 5-25Z"/>
+    <path fill="#db3135" d="M135 55q19 2 14 17l-14 24 21-4-27 13 23 8-2 7-42-12 12-21Z"/>
+    <path fill="#ff9451" d="m148 60 8 2 10 13-7 6 6 3-21 6 11-10Z"/>
+    <path stroke="#fff3d9" stroke-width="2.5" fill="none" d="m136 47 22 9q0 9 8 17m-39-16q15-5 19 7t-5 23l-16 20"/>
+    <path fill="#ffae6d" d="M138 59q10 10-10 24L90 92l16 25 14 4 3 4-10-1 4 8-4 4-12-8-31-34q-6-9 4-14l47-21q11-6 17 0Z"/>
+    <path fill="#d4704b" d="M136 67q-3 8-12 10L79 90l23 35 11 7-1 3-13-9-27-30q-3-4-3-8l17-5 37-11Z"/>
+    <path fill="#ffcf95" d="M78 80 119 60q13-8 18-1l-12 2-19 12Z"/>
+  </g>
+  <g id="river">
+    <path fill="url(#dawn)" d="M0 0h480v248H0Z"/>
+    <circle fill="#fff6ce" cx="286" cy="108" r="49"/>
+    <use href="#clouds" transform="translate(14 34) scale(.66 .5)"/>
+    <use href="#clouds" transform="translate(310 65) scale(.53 .62)"/>
+    <path fill="#c77982" d="M0 129 52 95 144 114 194 139 223 147 247 145 286 159 328 130 349 125 392 108 480 62V180H0Z"/>
+    <path fill="#3c6289" d="m0 112 46-9 72 22 59 7 84 31 66-10 50-20 37 3 66-35v71H0Z"/>
+    <path d="M0 154h480v94H0Z" fill="#4399be"/>
+    <path d="M155 154h247l-88 9 36 9-28 10 42 8-91 8 43 19-70 6-115 1 74-12-37-10 70-12-23-7 49-7-45-11Z" fill="#ffc68d"/>
+    <path fill="#ffecb7" d="m245 158 61-3 24 5-43 6 21 7-52 14-14 4-14-2 50-12-25-6Z"/>
+    <path d="M0 154h480v94H0Z" fill="url(#ripples)" opacity=".75"/>
+    <g fill="#142e53">
+      <path d="M0 116 480 139V147L0 130ZM139 48h9v121h-9zM161 49h8v121h-8zM136 163h39v7h-39zM138 51h31v7h-31zM330 88h6v73h-6zM344 88h5v73h-5zM329 89h21v5h-21zM324 161h30v5h-30z"/>
+      <path fill="none" stroke="#142e53" stroke-width="4" d="M-5 104Q101 99 143 49q36 83 114 76 64-7 76-36 42 51 150 41M165 51q45 82 107 76 49-6 75-37"/>
+      <path fill="none" stroke="#142e53" stroke-width="2.1" d="M44 101v18m25-25v26m22-34v34m23-49v52m66-18v20m22-12v13m21-4v4m69-7v14m20-24v25m57-20v25m31-10v10"/>
+    </g>
+    <use href="#gull" transform="translate(225 43) scale(.68)"/><use href="#gull" transform="translate(246 36) scale(.44)"/>
+    <path fill="#143760" d="m0 162 84 22 33-6 46 14 42 6 34 16 43 12 62-1 136-48v71H0Z"/>
+    <path fill="#f4875e" d="M0 178 250 222l142 26H0Z"/><path fill="#ffe8c8" d="M0 197 362 248H259L0 204Z"/>
+    <use href="#grass" transform="translate(11 158) scale(.85 1.08)"/>
+    <use href="#grass" transform="translate(374 135) scale(1.16 1.44)"/>
+  </g>
+  <g id="night">
+    <path fill="url(#twilight)" d="M0 0h480v248H0Z"/>
+    <path fill="#fff6cd" d="M188 34a30 30 0 1 0 28 43 29 29 0 0 1-28-43Z"/>
+    <g stroke="#e4f9ff" stroke-linecap="round" stroke-width="2.6">
+      <path d="M48 34h0M65 63h0M106 76h0M119 24h0M146 58h0M219 19h0M266 36h0M281 18h0M357 42h0M398 29h0M409 78h0M251 66h0M225 73h0M457 40h0M23 130h0M419 51h0"/>
+      <path stroke-width="1.8" d="M103 39v10m-5-5h10m265 28v9m-4-4h8M234 45v8m-4-4h8"/>
+    </g>
+    <path fill="#385399" d="M0 139 51 122 89 137 100 130 123 134 140 144 188 151 236 143 251 148 321 156 398 139 423 123 480 116v52H0Z"/>
+    <path d="M0 161h480v87H0Z" fill="url(#night-sea)"/>
+    <path d="M0 161h480v87H0Z" fill="url(#ripples)" opacity=".58"/>
+    <path fill="#fffac6" d="M151 166h47l-23 4zm-1 7h27l16 2h-24zm-9 9h54l-43 3zm-42 13h96l-43 3zm10 11h43l10 3z"/>
+    <path fill="url(#beam)" d="m34 69 254 15v10L34 152Z"/>
+    <use href="#point" transform="translate(145 168) scale(.94 .91)"/>
+    <path fill="#0d2252" d="m235 248 21-23 32-6 17-16 34-14 31-8 18-16 46-13 26 3 20-6v99ZM0 185l29-11 68 30 44 24 32 20H0Z"/>
+    <path fill="#285994" d="m337 217 46-38 2 21 50-33-20 26-37 19-24 2-42 17Z"/>
+    <path fill="#fff8cb" d="M411 145h5v5h-5Zm12-4h5v5h-5Zm36-8h4v4h-4Z"/>
+    <circle fill="#fff6ad" cx="292" cy="88" r="7"/>
+  </g>
+  <g id="garden">
+    <path fill="url(#sky)" d="M0 0h480v161H0Z"/>
+    <circle cx="211" cy="86" r="37" fill="#fff5bc"/>
+    <use href="#clouds" transform="translate(56 16) scale(.45 .5)"/>
+    <use href="#clouds" transform="translate(226 53) scale(.63 .61)"/>
+    <use href="#gull" transform="translate(247 45) scale(.53)"/>
+    <use href="#gull" transform="translate(263 34) scale(.68)"/>
+    <path fill="#519598" d="M0 121 58 97 95 95 143 118 184 135 221 143 286 126 332 114 353 121 394 85 455 47 480 45v120H0Z"/>
+    <path fill="#007b80" d="M0 114 67 107 126 126 172 143 208 148 262 147 312 136 329 124 394 116 449 84 480 71v97H0Z"/>
+    <path d="M0 149h480v99H0Z" fill="url(#bay)"/><path d="M0 149h480v99H0Z" fill="url(#ripples)"/>
+    <use href="#sail" transform="translate(215 113) scale(1.36)"/><use href="#sail" transform="translate(294 136) scale(.66)"/>
+    <path d="M480 161Q214 217 30 220L0 248H480Z" fill="#ffe4bc"/>
+    <path fill="#21825f" d="m0 103 31 4 56 24 18 26 62 31 46 32 48-9 59-33 60-15 60-27 40-6v118H0Z"/>
+    <path fill="#145467" d="M0 123 45 144 115 170 189 222l51 9 208-53 32 8v62H0Z"/>
+    <g fill="#196555">
+      <path d="M289 238Q387 202 373 73l-5 1q3 135-124 158Z"/>
+      <path d="M370 75q-59-18-85 24 47-21 78-12-52 2-59 55 34-41 64-54-28 36-18 78 3-44 25-77 22 9 29 58 18-28-20-65 37-4 75 26-5-35-63-37 31-24 62-27-25-22-81 19-1-32 25-57-28-1-34 43-25-34-72-21 45 7 67 41-58-35-86-1 56-7 93 7Z"/>
+    </g>
+    <use href="#grass" transform="translate(269 141) scale(1.28 1.38)"/>
+    <use href="#grass" transform="translate(22 103) scale(1.6 1.81)"/>
+    <path fill="#ffae6e" d="M132 248Q123 217 196 216T331 184q-26 23-109 38-41 2-21 26Z"/>
+    <path fill="#ff743e" d="M101 219Q58 169 107 193q13-29 15-2 41-7-21 28Zm230-6q-29-49 3-26 0-19 10-7 29 11-13 33Z"/>
+  </g>
+</defs>
+</svg>
+<main class="frame">
+  <div id="week">
+    <header class="mast">
+      <div class="identity">
+        <svg class="logo" viewBox="0 0 42 36" aria-hidden="true">
+          <g id="mark">
+            <circle fill="#ff672e" cx="29" cy="8" r="6"/>
+            <path fill="#0c5ad4" d="M1 22Q6 2 21 6 16 10 19 15 24 23 36 15 27 30 14 23 7 18 1 22Z"/>
+            <path d="M1 29Q6 22 14 27 28 36 41 16 36 38 15 33 7 29 1 29Z" fill="#103256"/>
+          </g>
+        </svg>
+        潮汐跑记<h1>跑步周报</h1>
+      </div>
+      <p class="date">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 15h.1m4 0h.1m4 0h.1"/>
+        </svg>
+        <span><time datetime="2026-12-07">2026.12.07</time> – <time datetime="2026-12-13">12.13</time></span>
+      </p>
+    </header>
+    <section class="hero">
+      <svg class="mural desktop-mural" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+        <use href="#tide"/>
+        <circle cx="668" cy="97" r="57" fill="url(#sun)"/>
+        <use href="#clouds" transform="translate(331 26) scale(.86 .67)"/>
+        <use href="#clouds" transform="translate(504 87) scale(.61 .79)"/>
+        <use href="#clouds" transform="translate(916 6) scale(1.04 .9)"/>
+        <use href="#clouds" transform="translate(856 86) scale(.62 .55)"/>
+        <use href="#gull" transform="translate(599 66) rotate(-12) scale(.84)"/>
+        <use href="#gull" transform="translate(569 39) rotate(9) scale(.61)"/>
+        <use href="#gull" transform="translate(686 42) rotate(-5) scale(.42)"/>
+        <use href="#gull" transform="translate(983 67) rotate(9) scale(.7)"/>
+        <path fill="#fff7c5" d="M628 185h78l-47 3Zm13 6h39l28 2h-71Zm-30 9h93l-51 4Zm-9 6h63l-19 2Z"/>
+        <use href="#point" transform="translate(963 171) scale(.9 .89)"/>
+        <use href="#sail" transform="translate(522 150) scale(1.16)"/>
+        <use href="#sail" transform="translate(592 162) scale(.69)"/>
+        <use href="#path"/>
+        <use href="#runner" transform="translate(705 16) scale(.98)"/>
+        <use href="#grass" transform="translate(1054 217) scale(1.3 1.26)"/>
+        <use href="#grass" transform="translate(1107 156) scale(1.6 2)"/>
+        <path fill="url(#sea-fog)" d="M0 0h1200v320H0Z"/>
+      </svg>
+      <svg class="mural mobile-mural" viewBox="0 0 540 294" preserveAspectRatio="none" aria-hidden="true">
+        <use href="#tide" transform="translate(-446 -24)"/>
+        <circle cx="306" cy="82" r="49" fill="url(#sun)"/>
+        <use href="#clouds" transform="translate(116 73) scale(.71 .53)"/>
+        <use href="#clouds" transform="translate(395 13) scale(.69 .66)"/>
+        <use href="#gull" transform="translate(238 42) rotate(-9) scale(.75)"/>
+        <use href="#gull" transform="translate(216 23) rotate(14) scale(.5)"/>
+        <use href="#gull" transform="translate(291 28) rotate(-8) scale(.32)"/>
+        <path fill="#fff7cb" d="M267 159h64l-35 3Zm13 6h35l13 2h-45Zm-31 7h77l-34 3Z"/>
+        <use href="#point" transform="translate(419 146) scale(.55 .68)"/>
+        <use href="#sail" transform="translate(236 131) scale(.98)"/>
+        <use href="#path" transform="translate(-407 -26)"/>
+        <use href="#runner" transform="translate(270 24) scale(.85)"/>
+        <use href="#grass" transform="translate(463 207) scale(.91 1.1)"/>
+        <path fill="url(#sea-haze)" d="M0 0h540v294H0Z"/>
+      </svg>
+      <div class="summary">
+        <h2>本周跑量</h2>
+        <p class="total"><strong id="distance"></strong><span>公里</span></p>
+        <div class="delta">
+          <span>上周 <span id="last-week"></span> 公里</span>
+          <span class="gain">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m2 15 6-6 3 3 7-8m-6 0h6v6"/>
+            </svg>
+            <span id="gain"></span><span class="percentage" id="rate"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+    <div class="overview">
+      <section class="box chart">
+        <div class="section-title"><h2>每日跑量</h2><span class="caption">公里</span></div>
+        <div class="plot" id="plot" aria-hidden="true"></div>
+        <table class="visually-hidden">
+          <caption>每日跑量</caption>
+          <thead><tr><th scope="col">日期</th><th scope="col">距离（公里）</th></tr></thead>
+          <tbody id="days"></tbody>
+        </table>
+      </section>
+      <section class="box records">
+        <div class="section-title"><h2>训练记录</h2><span class="caption" id="count"></span></div>
+        <ol class="run-list" role="list">
+          <li><a class="run" data-run="08" href="#run-08"></a></li>
+          <li><a class="run" data-run="10" href="#run-10"></a></li>
+          <li><a class="run" data-run="12" href="#run-12"></a></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+  <article id="training" aria-labelledby="run-title" hidden>
+    <header class="mast">
+      <div class="identity">
+        <svg class="logo" viewBox="0 0 42 36" aria-hidden="true"><use href="#mark"/></svg>
+        潮汐跑记<span class="subtitle">训练详情</span>
+      </div>
+      <button type="button" data-back class="back">
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+        返回周报
+      </button>
+    </header>
+    <div class="detail">
+      <div class="postcard">
+        <svg class="cover" viewBox="0 0 480 248" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use id="scene"/></svg>
+        <div class="details-copy">
+          <h1 id="run-title" tabindex="-1"></h1>
+          <div class="meta" id="when"></div>
+          <dl class="stats">
+            <div><dt>距离（公里）</dt><dd id="length"></dd></div>
+            <div><dt>用时（分:秒）</dt><dd id="duration"></dd></div>
+            <div><dt>配速（分/公里）</dt><dd id="pace"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <section class="box splits">
+        <div class="section-title">
+          <h2>每公里配速</h2>
+          <p class="best">
+            <svg aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none">
+              <path d="M4 18V3c4-3 8 3 13 0v8c-5 3-9-3-13 0"/>
+            </svg>
+            <span id="fastest"></span>
+          </p>
+        </div>
+        <table>
+          <caption class="visually-hidden">分段配速，单位为分/公里</caption>
+          <thead><tr><th scope="col">公里</th><th scope="col">配速</th><th scope="col">较平均配速</th><th scope="col">累计用时</th></tr></thead>
+          <tbody id="split-rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </article>
+</main>
+<script>
+'use strict';
+// 并排预览的三个子页面共享浏览器会话历史。预览内各自保留一个返回点。
+const runNavigation = (() => {
+  if (window === window.top || window.name !== 'run-preview') return history;
+  let entry;
+  return {
+    pushState(state, title, url) {
+      entry = { url: location.href, state: history.state };
+      history.replaceState(state, title, url);
+    },
+    back() {
+      if (!entry) return;
+      history.replaceState(entry.state, '', entry.url);
+      entry = null;
+      window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+    }
+  };
+})();
+
+const lastWeek = 12;
+const days = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+const runs = [
+  {key:'08', name:'滨河晨跑', time:'06:45', picture:'river', km:['5:48','5:39','5:40','5:32','5:31']},
+  {key:'10', name:'灯塔折返', time:'19:10', picture:'night', km:['5:10','4:56','5:03']},
+  {key:'12', name:'老港至海边植物园长距离训练', time:'07:30', picture:'garden', km:['6:15','6:09','6:11','6:05','6:04','6:00','5:56','5:52']}
+].map(run => {
+  const splits = run.km.map(value => {
+    const [m,s] = value.split(':').map(Number);
+    return m * 60 + s;
+  });
+  const duration = splits.reduce((sum,seconds) => sum + seconds,0);
+  return {...run, splits, duration, average: Math.round(duration / splits.length)};
+});
+const byId = id => document.getElementById(id);
+const week = byId('week');
+const training = byId('training');
+const back = document.querySelector('[data-back]');
+const links = [...document.querySelectorAll('[data-run]')];
+const formatTime = seconds => Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+const km = n => n.toFixed(1);
+const nameMarkup = run => run.name.replace(/^(.*)(长距离训练)$/, '<span class="phrase">$1</span><span class="phrase">$2</span>');
+
+function dateMarkup(run, full = false) {
+  const day = Number(run.key);
+  return '<time datetime="2026-12-' + run.key + '">' + (full ? '2026 年 ' : '') +
+    '12 月 ' + day + ' 日</time><span class="day-text">' + days[day - 7] +
+    '</span><time datetime="' + run.time + '">' + run.time + '</time>';
+}
+
+function drawReport() {
+  const mileage = days.map((_, i) => runs.find(r => +r.key === i+7)?.splits.length || 0);
+  const total = mileage.reduce((sum,d) => sum+d,0);
+  const change = total-lastWeek;
+  byId('distance').textContent = km(total);
+  byId('last-week').textContent = km(lastWeek);
+  byId('gain').textContent = '多跑 ' + km(change) + ' 公里';
+  byId('rate').textContent = '(+' + km(100*change/lastWeek) + '%)';
+  byId('count').textContent = runs.length + ' 次';
+
+  const max = Math.max(...mileage);
+  const grid = [8,6,4,2,0].map(n =>
+    '<div class="grid-line ' + (n%4?'minor':'') + '" style="--axis:' + n/max*100 + '%"><span>' + n + '</span></div>'
+  ).join('');
+  const wave = '<svg viewBox="0 0 48 14" preserveAspectRatio="none"><path fill="#68bcff" d="M0 0h48v7C26 24 19 0 0 11Z"/></svg>';
+  byId('plot').innerHTML = grid + mileage.map((n,i) =>
+    '<div class="column" style="--percent:' + n/max*100 + '%">' +
+      (n ? '<span class="value">' + km(n) + '</span><div class="water">' + wave + '</div>' :
+           '<span class="value rest">休息</span>') +
+      '<span class="weekday">' + days[i] + '</span></div>'
+  ).join('');
+  byId('days').innerHTML = mileage.map((n,i) =>
+    '<tr><th scope="row">12月' + (7+i) + '日 ' + days[i] + '</th><td>' + (n || '休息') + '</td></tr>'
+  ).join('');
+
+  links.forEach(link => {
+    const run = runs.find(r => r.key === link.dataset.run);
+    link.innerHTML =
+      '<svg class="route-picture" viewBox="0 0 480 248" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+        '<use href="#' + run.picture + '"/></svg>' +
+      '<span class="run-copy"><span class="name">' + nameMarkup(run) + '</span><span class="meta">' + dateMarkup(run) + '</span></span>' +
+      '<span class="result"><span class="distance"><b>' + km(run.splits.length) + '</b> 公里</span>' +
+        '<span class="pace"><span class="visually-hidden">平均配速</span>' + formatTime(run.average) +
+        ' 分/公里</span></span>' +
+      '<svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>';
+  });
+}
+
+function drawTraining(run) {
+  byId('run-title').innerHTML = nameMarkup(run);
+  byId('scene').setAttribute('href','#' + run.picture);
+  byId('when').innerHTML = dateMarkup(run,true);
+  byId('length').textContent = km(run.splits.length);
+  byId('duration').textContent = formatTime(run.duration);
+  byId('pace').textContent = formatTime(run.average);
+  const best = run.splits.indexOf(Math.min(...run.splits));
+  byId('fastest').textContent = '第 ' + (best+1) + ' 公里最快';
+  const maxGap = Math.max(1, ...run.splits.map(n => Math.abs(n - run.average)));
+  let cumulative = 0;
+  byId('split-rows').innerHTML = run.splits.map((seconds,i) => {
+    cumulative += seconds;
+    const diff = seconds - run.average;
+    const label = diff ? (diff < 0 ? '快 ' : '慢 ') + Math.abs(diff) + ' 秒' : '持平';
+    return '<tr class="' + (i===best?'quickest':'') + '"><th scope="row">' + (i+1) + '</th><td>' + run.km[i] + '</td>' +
+      '<td><div class="deviation ' + (diff<0?'fast':'') + '">' +
+        '<span class="scale" aria-hidden="true"><i style="--width:' + (50*Math.abs(diff)/maxGap) + '%"></i></span>' +
+        '<b>' + label + '</b></div></td><td>' + formatTime(cumulative) + '</td></tr>';
+  }).join('');
+}
+
+let displayed = null;
+let returnY = 0;
+let revision = 0;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+function route(firstLoad = false) {
+  const run = runs.find(r => location.hash === '#run-' + r.key) || null;
+  if (displayed === run) return;
+  const token = ++revision;
+  const trigger = links.find(a => a.dataset.run === (run || displayed).key);
+  if (!displayed) returnY = window.scrollY;
+  displayed = run;
+  document.documentElement.classList.toggle('returning', !run);
+  links.forEach(a => a.classList.toggle('selected', a === trigger));
+
+  const update = () => {
+    if (token !== revision) return;
+    if (run) drawTraining(run);
+    document.title = (run ? run.name : '跑步周报') + ' · 潮汐跑记';
+    week.hidden = Boolean(run);
+    training.hidden = !run;
+    window.scrollTo(0, run ? 0 : returnY);
+    if (!run) {
+      const rect = trigger.getBoundingClientRect();
+      if (rect.bottom > innerHeight || rect.top < 0) trigger.scrollIntoView({block:'nearest'});
+    }
+  };
+  const finish = () => {
+    if (token !== revision) return;
+    trigger.classList.remove('selected');
+    if (!firstLoad) (run ? byId('run-title') : trigger).focus({preventScroll:true});
+  };
+  if (firstLoad || reduceMotion.matches || !document.startViewTransition) {
+    update();
+    finish();
+    return;
+  }
+  const transition = document.startViewTransition(update);
+  transition.ready.catch(() => {});
+  transition.finished.then(finish, finish);
+}
+
+links.forEach(link => link.addEventListener('click', event => {
+  if (event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+  event.preventDefault();
+  if (displayed) return;
+  runNavigation.pushState({fromReport:true}, '', link.hash);
+  route();
+}));
+function goBack() {
+  if (!displayed) return;
+  if (history.state?.fromReport) runNavigation.back();
+  else {
+    history.replaceState(null, '', '#week');
+    route();
+  }
+}
+back.addEventListener('click', goBack);
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.repeat && displayed) goBack();
+});
+window.addEventListener('popstate', () => route());
+window.addEventListener('hashchange', () => route());
+drawReport();
+route(true);
+</script>
+</body>
+</html>

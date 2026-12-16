@@ -1,0 +1,4 @@
+interface:
+  display_name: "界面与动效精修"
+  short_description: "精修中文与多语言界面，设计连贯的转场并验证返回、焦点与减弱动态效果"
+  default_prompt: "请使用 $ui-flow-polish 精修当前界面，检查主要操作从进入、查看到返回的视觉和交互细节。"

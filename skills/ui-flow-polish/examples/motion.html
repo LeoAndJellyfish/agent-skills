@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>收听周报 · 三种动效对照</title>
+<style>
+* {box-sizing:border-box}
+:root {--ink:#282632;--blue:#3e39aa;--paper:#f5f3ee;--peach:#ffc8a6;--line:#d8d6d0;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+body {margin:0;min-height:100svh;display:grid;place-items:center;padding:40px 24px}
+main {width:min(100%,916px);display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;gap:clamp(40px,7vw,92px)}
+h1,h2,h3,p,figure {margin:0}
+h1 {font-size:clamp(1.9rem,3.4vw,2.6rem);letter-spacing:-.04em;line-height:1.24}
+h1+p {margin-block:16px 36px;color:#4f4c59}
+header,.top,.pair,label,.sum,.tabs {display:flex;justify-content:space-between;align-items:center;gap:12px}
+button,input {cursor:pointer}
+button {font:inherit;color:inherit;border:none;background:none;padding:0}
+button:focus-visible,input:focus-visible {outline:3px solid #ad4c1a;outline-offset:3px}
+input[type=checkbox] {appearance:none;width:42px;height:24px;flex:none;padding:3px;border-radius:99px;background:#767480;margin:0}
+input[type=checkbox]::after {display:block;content:"";background:#fff;width:18px;height:18px;border-radius:50%}
+input:checked {background:var(--blue)}
+input:checked::after {transform:translateX(18px)}
+label {padding:18px 0;border-top:1px solid var(--line);cursor:pointer}
+label strong {font-size:1.05rem}
+label small,aside>p:last-child {font-size:.875rem;display:block;color:#5d5969;margin-top:4px}
+aside>p:last-child {border-top:1px solid var(--line);padding-top:16px}
+.device {background:#fff;border-radius:26px;box-shadow:0 1px 2px #1013230b,0 18px 54px -20px #24204726;overflow:hidden;min-height:602px;padding:24px}
+header {height:42px;margin-bottom:22px}
+#back {color:var(--blue);font-weight:600;min-height:44px}
+header b {display:flex;align-items:center;gap:9px;font-size:1.1rem}
+.logo {display:inline-flex;align-items:center;gap:3px}
+.logo i {width:4px;height:22px;background:var(--blue);border-radius:2px}
+.logo i:first-child,.logo i:last-child {height:10px}
+.logo i:nth-child(3) {height:16px}
+header span,.pair,p small {font-size:.875rem;color:#605e6b}
+#hero {background:var(--blue);border-radius:16px;display:block;width:100%;color:white;overflow:hidden;text-align:left}
+.detail #hero {border-radius:12px}
+.cover {position:relative;padding:24px 22px 0}
+.top {font-size:1rem;font-weight:600}
+.top span + span {font:500 .875rem/1.25 system-ui;letter-spacing:.025em}
+.sum {justify-content:start;gap:8px;line-height:1;margin-top:15px}
+#minutes {font-size:4.8rem;font-weight:600;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.sum small {font-size:.94rem;color:#eeeaff;margin-top:30px}
+#art {display:block;width:100%;height:152px;margin-top:6px}
+#open {display:flex;align-items:center;justify-content:space-between;padding:15px 22px;color:white;background:#302b89;width:100%;text-align:left}
+#open:hover {background:#262271}
+#open:focus-visible {outline-color:var(--peach);outline-offset:-6px}
+#open span {font-size:1.35rem;line-height:1.2}
+.detail #art {height:72px;width:41%;position:absolute;right:20px;bottom:16px}
+.detail .cover {padding:18px 20px 22px}
+.detail #minutes {font-size:3rem}
+.detail .sum small {margin-top:14px}
+.detail .sum {gap:6px}
+.detail #open,.detail #teaser,.overview #back,.overview #stats,.overview .tabs,.detail #stamp {display:none}
+h2 {font-size:1.24rem;letter-spacing:-.025em}
+#teaser,#stats {margin-top:26px}
+#teaser p {font-size:1rem;margin-top:10px;color:#504e5b}
+#teaser p b {color:var(--blue);white-space:nowrap}
+.preparing #chart,.preparing #finding {opacity:0}
+.tabs {display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0;background:#f3f2f7;padding:3px;border-radius:10px}
+.tabs button {font-size:.94rem;min-height:40px;border-radius:8px;color:#585867}
+.tabs [aria-pressed=true] {background:white;color:var(--blue);font-weight:650;box-shadow:0 1px 4px #23213719}
+#chart {list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);margin:16px 0;gap:6px}
+#chart li {font-size:.83rem;color:#54505e;text-align:center;font-variant-numeric:tabular-nums;display:grid;align-content:end;height:144px;gap:5px}
+#chart b {font-size:.9rem;color:var(--ink);font-weight:600}
+#chart i {display:block;width:min(70%,24px);margin:auto;background:#b8b5df;border-radius:4px 4px 0 0;transform-origin:bottom}
+#chart .peak i {background:var(--blue)}
+#finding {padding-top:14px;border-top:1px solid #e9e7ee;font-size:.94rem}
+#finding b {color:var(--blue)}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.flying #hero {view-transition-name:cover}
+::view-transition-group(cover) {animation-duration:320ms;animation-timing-function:cubic-bezier(.25,.7,.24,1)}
+::view-transition-old(cover),::view-transition-new(cover) {height:100%;object-fit:cover;object-position:left top;mix-blend-mode:normal}
+::view-transition-old(root),::view-transition-new(root) {animation-duration:155ms}
+@media (prefers-reduced-motion:no-preference) {
+  input::after {transition:transform .15s}
+  #chart i {transition:height .28s}
+}
+@media(max-width:820px) {
+  main {grid-template-columns:minmax(0,420px);justify-content:center;gap:32px}
+  body {padding:24px 14px}
+  .device {min-height:0;padding:18px}
+  h1+p {margin-bottom:18px}
+}
+@media(max-width:410px) {
+  .detail #art {width:28%;right:14px}
+  .detail .cover,.cover {padding-inline:14px}
+  .top {gap:4px;font-size:.93rem}
+  .top span + span {font-size:.78rem}
+  #minutes {font-size:4rem}
+  .detail #minutes {font-size:2.55rem}
+  .sum small {font-size:.87rem}
+  #chart {gap:2px}
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="device overview" aria-label="收听周报示例">
+    <header>
+      <b><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>晴波电台</b>
+      <span id="stamp">收听记录</span>
+      <button id="back" data-back>← 返回概览</button>
+    </header>
+    <div id="hero">
+      <div class="cover">
+        <div class="top"><span id="period">本周收听</span><span id="dates">12.07 – 12.13</span></div>
+        <div class="sum">
+          <span id="minutes" aria-hidden="true">286</span><small aria-hidden="true">分钟</small>
+          <span class="sr" role="status" id="spoken">本周收听 286 分钟</span>
+        </div>
+        <svg id="art" viewBox="0 0 320 152" fill="none" aria-hidden="true">
+          <circle cx="222" cy="57" r="48" fill="var(--peach)"/>
+          <g id="waves" stroke-linecap="round"></g>
+        </svg>
+      </div>
+      <button id="open" data-open>查看每日收听 <span aria-hidden="true">↗</span></button>
+    </div>
+    <div id="teaser">
+      <h2>一周回顾</h2>
+      <p>本周比上周多听了 <b>48 分钟</b>，周六最多。</p>
+    </div>
+    <div class="tabs" role="group" aria-label="选择周次">
+      <button data-week="0" aria-pressed="false">上周</button>
+      <button data-week="1" aria-pressed="true">本周</button>
+    </div>
+    <div id="stats">
+      <div class="pair"><h2 tabindex="-1" id="title">每日收听</h2><span>分钟</span></div>
+      <ol id="chart" aria-label="每日收听分钟数"></ol>
+      <p id="finding"></p>
+    </div>
+  </section>
+  <aside>
+    <h1>三种动效，分开看</h1>
+    <p>打开「每日收听」，再切换上周和本周。关闭任意一项后重试，观察同一操作的变化。</p>
+    <label><span><strong>共享元素转场</strong><small>点开周报，封面缩至详情页顶部。</small></span><input id="shared" type="checkbox" checked></label>
+    <label><span><strong>错峰动画</strong><small>封面就位后，图表与说明依次出现。</small></span><input id="stagger" type="checkbox" checked></label>
+    <label><span><strong>数字滚动</strong><small>切换周次时，收听总时长从原值过渡到新值。</small></span><input id="rolling" type="checkbox" checked></label>
+    <p id="mode" role="status">模拟收听数据</p>
+  </aside>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const weeks = [[27,38,31,32,29,55,26],[34,53,16,49,39,68,27]];
+const labels = ['上周','本周'];
+const days = [...'一二三四五六日'];
+const prefs = matchMedia('(prefers-reduced-motion: reduce)');
+const stage = document.querySelector('.device');
+const tabs = [...document.querySelectorAll('[data-week]')];
+let week = 1, generation = 0, frame = 0, transition, detail = false;
+const total = w => weeks[w].reduce((a,b) => a + b, 0);
+const active = id => !prefs.matches && el(id).checked;
+const effects = new Set();
+
+for (let i = 0; i < 22; i++) {
+  const wave = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  const y = 62+i*3;
+  wave.setAttribute('d', 'M 1 '+y+' C 58 '+(y-83+i*4)+' 110 '+(y+91-i*3.1)+' 177 '+(y+10)+' S 263 '+(y-22+i*2.4)+' 319 '+(y-29));
+  wave.setAttribute('stroke', i < 10 ? '#fff8ed' : '#b9b4ff');
+  wave.setAttribute('stroke-width','1.6');
+  el('waves').append(wave);
+}
+const bars = days.map(day => {
+  const li = document.createElement('li');
+  li.innerHTML = '<b></b><i aria-hidden="true"></i><span>周'+day+'</span>';
+  el('chart').append(li);
+  return li;
+});
+
+function finishNumber() {
+  cancelAnimationFrame(frame);
+  el('minutes').textContent = total(week);
+}
+function selectWeek(next, animate) {
+  cancelAnimationFrame(frame);
+  const from = Number(el('minutes').textContent);
+  week = next;
+  const target = total(week), values = weeks[week], peak = Math.max(...values);
+  tabs.forEach((tab,i) => tab.setAttribute('aria-pressed', String(i === week)));
+  el('teaser').querySelector('p').innerHTML = labels[week]+'比'+labels[1-week]+(week ? '多' : '少')+'听了 <b>'+Math.abs(total(1)-total(0))+' 分钟</b>，周'+days[values.indexOf(peak)]+'最多。';
+  el('period').textContent = labels[week]+'收听';
+  el('dates').textContent = week ? '12.07 – 12.13' : '11.30 – 12.06';
+  el('spoken').textContent = labels[week]+'收听 '+target+' 分钟';
+  bars.forEach((li,i) => {
+    li.classList.toggle('peak', values[i] === peak);
+    li.querySelector('b').textContent = values[i];
+    li.querySelector('i').style.height = values[i]*1.32+'px';
+    li.setAttribute('aria-label','周'+days[i]+'，'+values[i]+' 分钟');
+  });
+  el('finding').innerHTML = '周'+days[values.indexOf(peak)]+'收听时间最长，共 <b>'+peak+' 分钟</b>。';
+  if (!animate || !active('rolling') || target === from) return finishNumber();
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min(1,Math.max(0,(now-start)/380));
+    el('minutes').textContent = Math.round(from + (target-from)*(1-(1-t)**3));
+    if (t < 1) frame = requestAnimationFrame(tick);
+    else finishNumber();
+  }
+  frame = requestAnimationFrame(tick);
+}
+function stopEffects() {
+  for (const animation of effects) animation.cancel();
+  effects.clear();
+}
+function reveal() {
+  if (!active('stagger') || !Element.prototype.animate) return;
+  [el('chart'),el('finding')].forEach((node,i) => {
+    const animation = node.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
+      {duration:200,delay:i*60,fill:'backwards',easing:'ease-out'});
+    effects.add(animation);
+    animation.onfinish = () => effects.delete(animation);
+  });
+}
+function navigate(toDetail) {
+  const seq = ++generation;
+  detail = toDetail;
+  transition?.skipTransition();
+  stopEffects();
+  finishNumber();
+  function paint() {
+    if (seq !== generation) return;
+    stage.className = 'device ' + (toDetail ? 'detail' : 'overview');
+    stage.classList.toggle('preparing',toDetail && active('stagger'));
+    selectWeek(week,false);
+    (toDetail ? el('title') : el('open')).focus({preventScroll:true});
+  }
+  function settle() {
+    if (seq !== generation) return;
+    transition = undefined;
+    document.documentElement.classList.remove('flying');
+    stage.classList.remove('preparing');
+    if (toDetail) reveal();
+  }
+  if (active('shared') && document.startViewTransition) {
+    document.documentElement.classList.add('flying');
+    transition = document.startViewTransition(paint);
+    transition.ready.catch(() => {});
+    transition.finished.then(settle,settle);
+  } else {
+    paint();
+    settle();
+  }
+}
+function preferences() {
+  if (prefs.matches) {
+    transition?.skipTransition();
+    stopEffects();
+    finishNumber();
+  }
+  el('mode').textContent = '模拟收听数据 · '+(prefs.matches ? '系统已启用减弱动态，直接显示结果。' :
+    document.startViewTransition ? '按上方开关演示。' : '当前浏览器采用即时切换，仍可查看错峰与数字变化。');
+}
+el('open').onclick = () => navigate(true);
+el('back').onclick = () => navigate(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && detail) navigate(false); });
+tabs.forEach((button,i) => button.onclick = () => { if (week !== i) selectWeek(i,true); });
+el('rolling').onchange = finishNumber;
+el('stagger').onchange = stopEffects;
+el('shared').onchange = () => transition?.skipTransition();
+prefs.addEventListener('change',preferences);
+selectWeek(1,false);
+preferences();
+</script>
+</body>
+</html>

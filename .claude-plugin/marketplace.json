@@ -91,6 +91,15 @@
       ]
     },
     {
+      "name": "ui-flow-polish",
+      "description": "精修 Web 与 App 的排版、图表、中文文案和交互动效，按任务设计共享元素转场、错峰动画和数字变化，复查窄屏、键盘返回和减弱动态效果。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ui-flow-polish"
+      ]
+    },
+    {
       "name": "academic-less-ai-tone",
       "description": "润色中文学术论文、研究报告、讲座逐字稿及配套幻灯片，处理模板化表达、刻意口语和生硬衔接；先核对事实与论证，再改写完整句群，交付可直接使用的正文。",
       "source": {

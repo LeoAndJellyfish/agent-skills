@@ -1,0 +1,98 @@
+{
+  "chromium": "153.0.8010.12",
+  "trials": {
+    "A": {
+      "sha256": "9c17436a41f23174844e0403e402c7ed52bae6294645f623620f47105e40537d",
+      "summary": {
+        "attempted": 30,
+        "completed": 30,
+        "noPageOverflow": 30,
+        "keyFocusRestored": 15,
+        "keyTried": 15,
+        "reducedCompleted": 6,
+        "reducedTried": 6,
+        "fallbackCompleted": 6,
+        "fallbackTried": 6,
+        "withScroll": 2,
+        "scrollRestored": 2
+      },
+      "checks": {
+        "10": true,
+        "12": true,
+        "pageErrors": 0,
+        "externalRequests": 0,
+        "splitMatches": 16,
+        "tabOrder": [
+          "08",
+          "10",
+          "12"
+        ],
+        "weekly": true,
+        "08": true,
+        "interrupt": true
+      }
+    },
+    "B": {
+      "sha256": "12ea296e8616f39d4e8a5f368dacb4bb05888be61cdf46c4e04d69335ac09ae1",
+      "summary": {
+        "attempted": 30,
+        "completed": 30,
+        "noPageOverflow": 30,
+        "keyFocusRestored": 15,
+        "keyTried": 15,
+        "reducedCompleted": 6,
+        "reducedTried": 6,
+        "fallbackCompleted": 6,
+        "fallbackTried": 6,
+        "withScroll": 2,
+        "scrollRestored": 2
+      },
+      "checks": {
+        "10": true,
+        "12": true,
+        "pageErrors": 0,
+        "externalRequests": 0,
+        "splitMatches": 16,
+        "tabOrder": [
+          "08",
+          "10",
+          "12"
+        ],
+        "weekly": true,
+        "08": true,
+        "interrupt": true
+      }
+    },
+    "C": {
+      "sha256": "33131724b186818efe716c1a7751fc003300b126c0e1e0326c1c7ab2db282ff0",
+      "summary": {
+        "attempted": 30,
+        "completed": 30,
+        "noPageOverflow": 30,
+        "keyFocusRestored": 15,
+        "keyTried": 15,
+        "reducedCompleted": 6,
+        "reducedTried": 6,
+        "fallbackCompleted": 6,
+        "fallbackTried": 6,
+        "withScroll": 2,
+        "scrollRestored": 2
+      },
+      "checks": {
+        "10": true,
+        "12": true,
+        "pageErrors": 0,
+        "externalRequests": 0,
+        "splitMatches": 16,
+        "tabOrder": [
+          "08",
+          "10",
+          "12"
+        ],
+        "weekly": true,
+        "08": true,
+        "interrupt": true
+      }
+    }
+  }
+}

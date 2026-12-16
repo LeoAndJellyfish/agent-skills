@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f4">
+<title>跑步周报 · 潮汐跑记</title>
+<style>
+:root{
+  --paper:#faf9f4;--navy:#102f40;--muted:#536872;--line:#d8dfdb;
+  --rust:#bc421a;--orange:#f76934;--ocean:#007f8b;--num:Arial,Helvetica,sans-serif;
+  color-scheme:light;font-size:100%;color:var(--navy);background:var(--paper);
+  font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,figure,ol,dl,dd{margin:0}
+button{font:inherit;color:inherit;text-align:inherit;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #068397;outline-offset:4px}
+button:active{background-color:#e7eee9}
+svg{display:block;flex:none}
+.defs{position:absolute;overflow:hidden;width:0;height:0}
+.frame{width:min(1160px,90%);margin:0 auto}
+.masthead,.brand,.mast-title,.calendar,.back,.pair,.section-title,.name-line,.meta,.distance,.total,.comparison,.change,.colophon,.stamp{display:flex;align-items:center}
+.masthead,.section-title,.colophon{justify-content:space-between}
+.masthead{height:clamp(78px,10.2vh,102px);isolation:isolate;position:relative;z-index:6;background:var(--paper)}
+.brand{font-size:1.375rem;letter-spacing:.035em;font-weight:900;gap:10px;line-height:1.25}
+.brand span{transform:skewX(-9deg)}
+.mark{width:44px;height:37px}
+.mast-title h1,.mast-title .subtitle{margin-left:20px;padding-left:20px;border-left:1px solid #bdc9c9;font-size:1rem;line-height:1.1;font-weight:550}
+.calendar{gap:10px;font-size:.96rem;font-weight:550}
+.calendar svg,.back svg{width:20px;height:20px}
+.back{gap:10px;min-height:44px;border-radius:5px;font-weight:650;font-size:1.02rem}
+.icon{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#ffebc6;border-radius:18px;min-height:clamp(260px,23.6vw,314px);display:flex;align-items:center}
+.landscape,.grain,.mobile-sky{position:absolute;inset:auto 0 0 auto;height:auto;width:100%;z-index:-2}
+.landscape{min-width:975px}
+.mobile-sky{display:none}
+.grain{height:100%;z-index:-1;mix-blend-mode:multiply;opacity:.22;pointer-events:none}
+.hero-copy{position:relative;padding:32px clamp(36px,4.3vw,62px) 38px}
+.hero-copy h2{font-size:1.19rem;font-weight:680;line-height:1.35}
+.total{align-items:baseline;margin:8px 0 18px -4px;gap:15px}
+.total b,.distance strong,.metric-value,.value{font-family:var(--num);font-weight:750}
+.total b{font-size:clamp(6rem,9.1vw,8.15rem);letter-spacing:-.068em;line-height:.98;transform:skew(-9deg);padding-right:.04em}
+.unit{font-size:1.45rem;font-weight:650;letter-spacing:.015em}
+.comparison{gap:16px;font-size:1rem;font-weight:500;line-height:1.5}
+.change{gap:6px}
+.change svg{color:var(--rust);stroke-width:2.6;width:21px;height:21px}
+.change b{font-weight:750;color:var(--rust)}
+.previous{color:#475863;position:relative;display:inline-flex;align-items:center}
+.previous:before{content:"";display:block;width:1px;height:1em;background:#cbb893;margin-right:16px}
+.report{display:grid;grid-template-columns:42fr 53fr;gap:clamp(38px,5.3vw,74px);margin:clamp(30px,4.5vh,56px) 4px 0}
+.report>*{min-width:0}
+.section-title{gap:10px;line-height:1.55;min-height:35px}
+.section-title h2{font-size:1.37rem;font-weight:750;letter-spacing:.012em}
+.section-title>span,.section-title small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.plot{padding:0 0 0 25px;margin:45px 0 0;position:relative}
+.scale{pointer-events:none;position:absolute;top:0;left:25px;right:0;height:clamp(156px,18.9vh,208px)}
+.tick{position:absolute;left:0;width:100%;border-top:1px dashed #cdd8d6}
+.tick:first-child{border-top:1px solid #b8c8c7}
+.tick span{position:absolute;right:calc(100% + 13px);transform:translateY(-54%);color:var(--muted);font: .82rem var(--num)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;padding:0}
+.day{text-align:center;min-width:0}
+.bar-track{height:clamp(156px,18.9vh,208px);display:flex;align-items:end;justify-content:center;position:relative}
+.bar{width:51%;max-width:42px;position:relative;display:flex;align-items:end;justify-content:center}
+.bar svg{position:absolute;width:100%;height:100%;inset:0;border-radius:5px 5px 0 0}
+.value{padding-inline:4px;background:var(--paper);position:absolute;bottom:calc(100% + 7px);font-size:1rem}
+.rest{color:#68787d;font-weight:500;font-size:.8rem;margin-bottom:8px;white-space:nowrap}
+.weekday{font-weight:520;font-size:.91rem;margin-top:11px;line-height:1.35}
+.day .date{display:block;color:var(--muted);font: .85rem var(--num);margin-top:5px}
+.day.run .date{font-weight:700;color:var(--navy)}
+.entries{display:grid;list-style:none;padding:0;margin-top:5px}
+.entries li+li{border-top:1px solid var(--line)}
+.record{display:grid;align-items:center;width:calc(100% + 20px);margin:0 -10px;padding:14px 10px;gap:clamp(12px,1.25vw,18px);grid-template-columns:clamp(82px,7vw,98px) minmax(0,1fr) auto 17px;border-radius:10px;transition:background-color .16s}
+.cover{display:block;overflow:hidden;border-radius:8px;isolation:isolate;position:relative;background:transparent}
+.cover>svg{width:100%;height:100%}
+.record .cover{aspect-ratio:1.44}
+.name{font-size:1.08rem;font-weight:670;display:block;line-height:1.4;text-wrap:balance}
+.meta{gap:9px;flex-wrap:wrap;color:var(--muted);margin-top:6px;font-size:.875rem;line-height:1.4}
+.meta i{height:3px;width:3px;background:currentColor;border-radius:50%;display:block;opacity:.8}
+.distance{justify-content:end;align-items:baseline;gap:5px;white-space:nowrap;font-size:.85rem;font-weight:500}
+.distance strong,.metric-value{font-size:1.65rem;line-height:1.2;letter-spacing:-.04em;transform:skew(-8deg)}
+.record>.icon{width:18px;height:18px;color:var(--muted);transition:transform .18s}
+@media (hover:hover){
+  .record:hover{background:#edf1eb}
+  .record:hover>.icon{transform:translateX(3px)}
+  .back:hover{color:var(--ocean)}
+}
+.colophon{border-top:1px solid var(--line);padding:16px 0 22px;margin-top:clamp(22px,3.2vh,48px);color:var(--muted);font-size:.78rem}
+.stamp{gap:8px}
+.stamp svg{width:26px;height:14px}
+.detail{display:grid;grid-template-columns:44fr 50fr;gap:clamp(44px,6vw,84px);align-items:start;padding:12px 0 20px}
+.detail .cover{aspect-ratio:1.57;border-radius:16px}
+.summary .meta{font-size:.95rem;margin-top:24px}
+.summary h1{font-weight:750;font-size:clamp(1.55rem,2.05vw,1.88rem);line-height:1.3;letter-spacing:-.018em;margin:9px 0 0;text-wrap:balance}
+.metrics{display:grid;grid-template-columns:.87fr .98fr 1.19fr;gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+.metrics dt{font-size:.875rem;color:var(--muted)}
+.metrics dt span{font-size:.91em}
+.metrics dd{margin-top:6px}
+.metric-value{font-size:clamp(1.85rem,2.5vw,2.25rem);display:inline-block}
+.splits{width:100%;border-spacing:0;border-collapse:collapse;text-align:left;font-size:.95rem;line-height:1.4;margin-top:20px}
+.splits td,.splits tbody th{border-top:1px solid var(--line);padding:15px 0}
+.splits th{font-weight:500;color:var(--muted)}
+.splits thead th{font-size:.875rem;line-height:1.7;padding-bottom:12px}
+.splits th:first-child{width:15%}
+.splits th:nth-child(2){width:23%}
+.splits th:nth-child(3){text-align:right}
+.splits tbody th,.pace{font-family:var(--num)}
+.pace{font-size:1.2rem;letter-spacing:-.025em;font-weight:700}
+.delta span{display:block;position:relative;height:13px;width:100%}
+.delta span:before{content:"";position:absolute;top:-6px;bottom:-6px;left:50%;width:1px;background:#849999}
+.delta i{display:block;position:absolute;top:0;height:100%;border-radius:0 3px 3px 0;background:var(--ocean);left:calc(50% + 1px)}
+.slower .delta i{left:auto;right:50%;border-radius:3px 0 0 3px;background:#e8895a}
+.gap{text-align:right;width:21%;white-space:nowrap}
+.departing{position:fixed;inset:auto;pointer-events:none;z-index:5;background:var(--paper);margin:0}
+.flight{position:fixed;pointer-events:none;z-index:9;overflow:hidden;contain:strict}
+.flight svg{width:100%;height:100%}
+@media(max-width:1100px) {
+  .frame{width:92%}
+  .report{margin-inline:0;gap:36px;grid-template-columns:39fr 55fr}
+  .name{font-size:1rem}
+  .record{gap:10px}
+  .distance strong{font-size:1.42rem}
+  .landscape{min-width:925px}
+  .hero{min-height:252px}
+  .hero-copy{padding:32px 0 34px 36px}
+  .comparison{gap:11px;font-size:.93rem}
+  .previous:before{margin-right:11px}
+  .detail{gap:36px}
+}
+@media(max-width:930px){
+  .veil{fill:url(#mistNarrow)}
+  .hero{min-height:236px}
+  .landscape{min-width:0;width:109%;right:-3%}
+  .total b{font-size:5.5rem}
+  .total{margin-block:6px 12px}
+  .comparison{display:grid;gap:3px}
+  .previous:before{display:none}
+  .previous{font-size:.87rem;margin-left:26px}
+  .hero-copy{padding:22px 30px}
+  .report{grid-template-columns:39fr 58fr;gap:25px}
+  .name,.calendar{font-size:.93rem}
+  .meta{font-size:.82rem}
+  .record{grid-template-columns:70px minmax(0,1fr) auto 15px;gap:9px}
+  .meta{gap:6px}
+  .distance{gap:3px}
+  .distance strong{font-size:1.28rem}
+  .distance,.rest{font-size:.76rem}
+  .record .cover{aspect-ratio:1.24}
+  .section-title h2{font-size:1.22rem}
+  .day .date,.section-title>span,.weekday{font-size:.8rem}
+  .bar{width:55%}
+  .plot{margin-top:39px;padding-left:20px}
+  .scale{left:20px}
+  .tick span{right:calc(100% + 11px)}
+  .scale,.bar-track{height:152px}
+  .detail{grid-template-columns:1fr 1fr;gap:28px}
+  .splits th:nth-child(2){width:20%}
+  .gap{width:25%}
+  .metrics{gap:5px}
+  .metrics dt{font-size:.76rem}
+}
+@media(max-width:760px){
+  .frame{width:calc(100% - 36px);max-width:590px}
+  .masthead{height:67px}
+  .mast-title h1,.mast-title .subtitle{display:none}
+  .brand{font-size:1.2rem;gap:7px}
+  .mark{width:36px;height:32px}
+  .calendar{font-size:.86rem;gap:6px}
+  .calendar svg{width:17px;height:17px}
+  .hero{min-height:222px;border-radius:13px}
+  .landscape{width:119%;right:-3%}
+  .hero-copy{padding:23px 22px 28px}
+  .hero-copy h2{font-size:1rem}
+  .total{gap:10px}
+  .total b{font-size:4.6rem}
+  .unit{font-size:1.08rem}
+  .comparison{font-size:.87rem}
+  .change{gap:4px}
+  .change svg{width:17px;height:17px}
+  .previous{margin-left:21px;font-size:.81rem}
+  .report,.detail{display:block}
+  .report{margin-top:22px}
+  .section-title{min-height:28px}
+  .section-title h2{font-size:1.16rem}
+  .section-title>span{font-size:.84rem}
+  .plot{margin-top:28px}
+  .scale,.bar-track{height:clamp(98px,13.1vh,132px)}
+  .value{bottom:calc(100% + 3px);font-size:.87rem}
+  .weekday{margin-top:8px}
+  .day .date{margin-top:3px;font-size:.77rem}
+  .workouts{margin-top:24px}
+  .name{font-size:1rem}
+  .record{grid-template-columns:78px minmax(0,1fr) auto 16px;gap:12px;padding:12px 6px;width:calc(100% + 12px);margin:0 -6px}
+  .record .cover{aspect-ratio:1.4;border-radius:6px}
+  .record>.icon{width:16px}
+  .distance strong{font-size:1.4rem}
+  .back{gap:7px;font-size:.95rem}
+  .detail{padding:0}
+  .detail .cover{border-radius:12px;aspect-ratio:2.28}
+  .summary .meta{margin-top:16px;font-size:.86rem}
+  .summary h1{font-size:1.4rem;margin-top:5px}
+  .metrics{margin-top:17px;padding-top:0;border:none;gap:5px}
+  .metrics dt{font-size:clamp(.692rem,3.18vw,.77rem)}
+  .metrics dd{margin-top:3px}
+  .metric-value{font-size:1.72rem}
+  .breakdown{border-top:1px solid var(--line);margin-top:21px;padding:17px 0 0}
+  .splits{margin-top:12px;font-size:.89rem}
+  .splits thead th{font-size:.8rem;padding-bottom:7px}
+  .splits td,.splits tbody th{padding:10px 0}
+  .pace{font-size:1.06rem}
+  .delta span{height:10px}
+  .colophon{padding:13px 0 18px;margin-top:19px}
+}
+@media(max-width:545px){
+  .masthead{height:60px}
+  .brand{font-size:1.08rem}
+  .mark{width:32px;height:28px}
+  .calendar{font-size:.78rem;letter-spacing:-.015em}
+  .hero{min-height:206px;align-items:start}
+  .hero-copy{padding:21px 18px 34px}
+  .total{margin:5px 0 9px -2px;gap:8px}
+  .total b{font-size:4rem}
+  .unit{font-size:1rem}
+  .comparison{font-size:.82rem;gap:2px}
+  .previous{font-size:.76rem}
+  .landscape{width:137%;right:-7.5%}
+  .veil{fill:url(#mistPhone)}
+  .far-birds{display:none}
+  .mobile-sky{display:block;height:100%}
+  .name{font-size:.96rem;line-height:1.32}
+  .meta{margin-top:4px;font-size:.78rem}
+  .record{grid-template-columns:64px minmax(0,1fr) auto 13px;gap:9px;padding-block:11px}
+  .record .cover{aspect-ratio:1.21}
+  .distance strong{font-size:1.26rem}
+  .record>.icon{width:14px}
+  .detail .cover{aspect-ratio:2.15}
+  .summary h1{font-size:1.3rem}
+}
+@media(max-width:390px){
+  .frame{width:calc(100% - 30px)}
+  .hero{min-height:198px}
+  .hero-copy{padding:17px 15px 34px}
+  .total b{font-size:3.72rem}
+  .record{gap:8px;grid-template-columns:58px minmax(0,1fr) auto 12px}
+  .record .cover{aspect-ratio:1.14}
+  .name{font-size:.905rem}
+  .meta{font-size:.75rem;gap:5px}
+  .summary h1{font-size:1.24rem}
+  .distance strong{font-size:1.2rem}
+  .distance{font-size:.72rem}
+  .calendar svg{display:none}
+}
+@media(max-width:350px){
+  .brand{gap:4px;font-size:1rem}
+  .calendar,.change{font-size:.75rem}
+  .hero-copy{padding-left:12px}
+  .landscape{width:132%;right:-8.5%}
+  .record{grid-template-columns:52px minmax(0,1fr) auto 11px;gap:6px}
+  .metric-value{font-size:1.5rem}
+  .metrics dt,.meta,.rest{font-size:.69rem}
+  .summary h1{font-size:1.14rem}
+  .gap{width:27%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<defs>
+  <filter id="ink" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".66" numOctaves="3" seed="48" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="linear" slope="2.8" intercept="-.62"/><feFuncG type="linear" slope="2.8" intercept="-.62"/><feFuncB type="linear" slope="2.8" intercept="-.62"/></feComponentTransfer>
+  </filter>
+  <pattern id="paper" width="158" height="158" patternUnits="userSpaceOnUse">
+    <rect width="158" height="158" fill="white" filter="url(#ink)"/>
+  </pattern>
+  <linearGradient id="mist">
+    <stop stop-color="#ffebc6"/>
+    <stop offset=".324" stop-color="#ffebc6"/>
+    <stop offset=".52" stop-color="#ffebc6" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="mistNarrow">
+    <stop offset=".382" stop-color="#ffebc6"/>
+    <stop offset=".54" stop-color="#ffebc6" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="mistPhone">
+    <stop offset=".486" stop-color="#ffebc6"/>
+    <stop offset=".572" stop-color="#ffebc6" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="sea" x2="0" y2="1">
+    <stop stop-color="#6bc3bc"/><stop offset="1" stop-color="#18889a"/>
+  </linearGradient>
+  <linearGradient id="barPaint" x2="0" y2="1">
+    <stop stop-color="#16a19c"/><stop offset="1" stop-color="#108490"/>
+  </linearGradient>
+  <g id="gull" fill="currentColor">
+    <path d="M0 1Q9 -1 14 5Q18 -1 28 -3Q20 1 15 10Q9 4 0 1"/>
+  </g>
+  <g id="pine" fill="currentColor">
+    <path d="M0 0L-2 -16L-18 -13L-10 -20L-15 -20L-7 -29L-11 -28L-5 -36L-9 -34L-3 -43L-5 -42L1 -57L5 -42L4 -43L9 -34L6 -34L12 -25L8 -27L16 -19L11 -20L19 -13L3 -17L4 0Z"/>
+  </g>
+  <g id="grove" fill="currentColor">
+    <use href="#pine" transform="translate(0 3) scale(.45 .52)"/>
+    <use href="#pine" transform="translate(10) scale(.55 .64)"/>
+    <use href="#pine" transform="translate(20) scale(.5 .47)"/>
+    <use href="#pine" transform="translate(31 -2) scale(.88 .91)"/>
+    <use href="#pine" transform="translate(46) scale(.58 .61)"/>
+    <path d="M-10 -5L11 -13L19 -7L38 -16L58 -8L56 1H-10Z"/>
+  </g>
+  <g id="tower">
+    <path d="M-11 -96L-19 0H18L10 -96Z" fill="#fffcdf"/>
+    <path d="M-13 -69H13L15 -48H-15Z" fill="#fa5933"/>
+    <path d="M1 -96H10L19 0H-3Q5 -36 1 -96" fill="#10394b" opacity=".24"/>
+    <path d="M-21 -98H21V-94L12 -90H-12L-21 -94Z M-14 -118L0 -128L14 -118V-116H-14Z M-12 -104H12V-98H-12Z M-4 -39H1V-31H-4Z M-3 -85H1V-77H-3Z M-6 0V-16Q0 -22 6 -16V0Z" fill="#193649"/>
+    <path d="M-19 -98V-106H19V-98M0 -134V-126M-10 -104V-118H10V-104" stroke="#193649" stroke-width="2.4" fill="none"/>
+    <path fill="#ffb32e" d="M-7 -115H7V-106H-7Z"/>
+    <path d="M-5 -118V-104M4 -117V-104" stroke="#193649" stroke-width="1.3"/>
+    <path d="M-45 -18H-17V1H-45Z" fill="#fff3d5"/>
+    <path d="M-51 -17L-39 -30H-15L-11 -17Z" fill="#eb5128"/>
+    <path d="M-39 -12H-34V-6H-39Z M-30 -12H-25V-6H-30Z" fill="#193649"/>
+  </g>
+  <g id="sail">
+    <path d="M0 0H38L31 6H6ZM20 -1V-43H21V-1Z" fill="#123b4b"/>
+    <path d="M1 -3L18 -40V-3Z M24 -35Q34 -19 36 -3H24Z" fill="#fffbe6"/>
+  </g>
+  <g id="runner">
+    <!-- 侧身跑姿 -->
+    <path d="M69 34L79 30Q86 30 90 40L97 48L111 37L114 30L119 28L126 31L123 38L117 41L100 61Q96 64 93 62L75 46Z" fill="#b74427"/>
+    <path d="M76 3Q89 -1 94 11L93 17L96 20L93 21Q93 26 90 27L84 26L80 36L66 30L73 17Z" fill="#f58b47"/>
+    <path d="M74 17Q80 17 83 20L84 26L80 34L68 28Z" fill="#a2381e"/>
+    <path d="M70 24Q61 19 64 12L60 10L65 8L62 6L69 5Q72 -2 81 1Q88 -2 93 4L97 5L92 11L86 10L85 15L82 16Q81 11 78 14L78 19L74 21Z" fill="#102f40"/>
+    <path d="M63 8L77 5L95 8L102 13L86 10L65 12Z" fill="#f65323"/>
+    <path d="M92 14L89 14M92 22H90" stroke="#102f40" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M56 78L72 85L45 117Q40 121 34 117L24 111L6 99L10 91L34 98L40 100Z" fill="#bb4221"/>
+    <path d="M59 83L43 108L26 107L8 96L10 91L34 98L40 100L53 77Z" fill="#ec7139"/>
+    <path d="M15 93L11 101L4 97L8 90Z" fill="#fff4d7"/>
+    <path d="M9 89L6 98L4 105L2 116Q0 120 -5 118L-7 107L-4 93L-3 88Z" fill="#142f44"/>
+    <path d="M-6 119L-9 108L-5 87L-2 87L-5 108L-3 119Z M5 111L-2 99L5 104Z" fill="#fff6da"/>
+    <path d="M71 77L97 86Q105 88 104 95L104 110L107 132L98 134L89 106L88 99L64 95Z" fill="#f58a46"/>
+    <path d="M72 87L93 96L98 115L104 129L98 134L89 106L88 99L69 95Z" fill="#b74526"/>
+    <path d="M95 124L106 121L108 132L99 136Z" fill="#fff7de"/>
+    <path d="M97 132L108 128L114 133L129 134Q133 134 133 139L115 143L98 143Z" fill="#102f40"/>
+    <path d="M98 141L117 139L135 136L134 141L118 144L98 145Z M105 134L118 136L109 137Z" fill="#fff9e5"/>
+    <path d="M51 68L73 70L87 82L80 99L66 95L57 107L38 97L45 86Z" fill="#102d41"/>
+    <path d="M42 92L57 100L70 83L82 94L80 99L66 95L57 107L38 97Z" fill="#081d30"/>
+    <path d="M47 81L38 96L45 100" stroke="#ffedba" fill="none" stroke-width="2"/>
+    <path d="M69 26L83 31Q92 38 85 50L74 70L77 77L60 75L42 78L46 69L43 68L49 58L54 45L59 32Z" fill="#fb5323"/>
+    <path d="M69 37Q76 36 78 30L82 31L86 37Q81 48 70 49L66 68L72 72L44 77L47 68L54 56Z" fill="#cf391d"/>
+    <path d="M78 31Q77 40 64 44L54 51L60 31L68 27Z" fill="#ff6030"/>
+    <path d="M69 33Q77 35 71 44L48 51L56 65L52 69L42 57Q34 49 39 45L58 35Z" fill="#fa904b"/>
+    <path d="M68 40L48 51L56 65L52 69L42 57L42 49L61 40Z" fill="#ec6f36"/>
+    <path d="M51 65L56 63L63 66L64 70L61 75L57 74Z" fill="#f68c47"/>
+    <path d="M49 65L55 61" stroke="#112f40" stroke-width="3.8"/>
+    <path d="M69 26L84 31M50 62L43 71" stroke="#ffda89" fill="none" stroke-width="2"/>
+  </g>
+  <!-- 三幅训练插画 -->
+  <g id="scene08">
+    <path fill="#ffd093" d="M0 0H360V240H0Z"/>
+    <circle cx="223" cy="94" r="53" fill="#ff6732"/>
+    <path d="M0 56L65 54L75 48L102 48L161 53L143 56L42 59ZM264 90L297 88L317 81L360 86V90Z" fill="#fff2c4"/>
+    <use href="#gull" transform="translate(111 42) scale(.77)" color="#1f454e"/>
+    <use href="#gull" transform="translate(141 36) scale(.47)" color="#1f454e"/>
+    <path fill="#f59655" d="M0 131L64 101L122 116L182 109L235 123L281 108L317 102L345 85L360 81V160H0Z"/>
+    <path fill="#388f92" d="M0 151L47 116L118 134L147 130L223 142L305 127L360 109V164H0Z"/>
+    <path fill="#ffe2a8" d="M0 153H360V240H0Z"/>
+    <path fill="#e97936" d="M0 154L175 155L199 157L116 158L185 161L73 166L192 167L153 170L186 173L134 176L172 178L133 183L168 184L136 187L152 192L134 202L82 216L139 219L113 240H0ZM360 156H264L252 159L292 160L251 165L277 167L243 172L267 174L246 180L270 183L255 188L272 190L254 196L360 205Z"/>
+    <path d="M0 127Q85 122 150 93Q247 155 360 105M0 140Q93 140 150 112Q239 158 360 125" stroke="#163d4a" stroke-width="2.6" fill="none"/>
+    <path d="M0 148L360 140V146L0 156ZM143 157V70H150V157ZM157 156V70H162V156Z M150 74H157V79H150ZM151 96H158V101H151ZM260 143H265V155H260ZM62 145H69V158H62Z" fill="#143748"/>
+    <path d="M82 117V150M57 123V152M108 107V147M128 100V147M179 108V146M199 115V145M221 123V145M245 125V145M271 125V145M300 122V144M323 118V144" fill="none" stroke="#143748" stroke-width="1.7"/>
+    <path d="M0 148L65 155L61 160L141 166L100 171L144 174L85 178L98 186L55 189L108 193L59 204L101 206L0 222ZM360 144L320 149L328 154L282 161L321 163L294 170L319 179L274 183L297 193L261 205L322 216L279 240H360Z" fill="#187483"/>
+    <path d="M0 144L90 156L77 163L24 169L68 182L31 187L53 191L0 207ZM360 152L312 167L336 172L305 183L326 195L295 204L324 215L264 240H360Z" fill="#0e3544"/>
+    <use href="#grove" transform="translate(7 155) scale(1.64 2.12)" color="#0e3544"/>
+    <use href="#grove" transform="translate(306 152) scale(1.42 1.28)" color="#0e3544"/>
+    <use href="#sail" transform="translate(197 189) scale(.83)" />
+  </g>
+  <g id="scene10">
+    <path fill="#244966" d="M0 0H360V240H0Z"/>
+    <path d="M0 113L107 96L169 110L223 104L360 85V170H0Z" fill="#295e7a"/>
+    <path d="M257 63L0 83V116L257 69ZM257 63L360 42V61L257 69Z" fill="#f5c668" opacity=".64"/>
+    <path fill="#ffdfa1" d="M119 21A32 32 0 1 0 141 64A29 29 0 0 1 119 21"/>
+    <g fill="#f2e7bf">
+      <circle cx="63" cy="36" r="2"/><circle cx="178" cy="46" r="1.6"/><circle cx="221" cy="24" r="2"/><circle cx="316" cy="31" r="1.9"/><circle cx="60" cy="69" r="1.7"/><circle cx="158" cy="23" r="1.5"/>
+    </g>
+    <path d="M0 111L62 131L92 123L117 127L136 142L211 118L360 133V164H0Z" fill="#1c4d63"/>
+    <path d="M0 146H360V240H0Z" fill="#238793"/>
+    <path d="M0 175L68 168L135 171L71 175L74 178L5 182ZM0 198L109 190L124 194L69 202L90 206L0 212ZM0 229L140 210L96 240H0Z" fill="#146077"/>
+    <path d="M94 148H125L132 151L99 153L145 154L94 157L136 161L73 165L135 167L104 170L123 174L71 177L138 180L93 185L125 188L102 192L74 196L112 202L55 206L94 196L71 193L97 185L61 182L88 178L73 174L101 172L73 168L83 163L105 162L78 158L105 153Z" fill="#f9d893"/>
+    <use href="#tower" transform="translate(255 152) scale(.8)"/>
+    <path d="M360 126L344 120L323 135L288 136L271 145L229 141L187 160L200 167L168 174L157 188L105 217L110 240H360Z" fill="#1a5862"/>
+    <path d="M360 141L301 143L252 153L201 174L254 168L232 179L147 194L113 208L145 211L30 239H360Z" fill="#0a263e"/>
+    <use href="#grove" transform="translate(298 142) scale(1.21)" color="#0a263e"/>
+    <path d="M190 182L265 157L302 153L243 170L254 181L212 181L176 189ZM158 199L125 207L161 206L184 195Z" fill="#cc8655"/>
+  </g>
+  <g id="scene12">
+    <path d="M0 0H360V240H0Z" fill="#a1d7cd"/>
+    <circle cx="155" cy="89" r="49" fill="#fff0b1"/>
+    <path d="M0 61L73 59L86 50L97 49L115 58L175 61L108 62L0 66ZM174 90L239 74L252 60L295 56L360 63V90Z" fill="#f8ebc5"/>
+    <path d="M0 107L77 91L132 113L183 94L204 95L248 62L302 81L360 76V158H0Z" fill="#589fa0"/>
+    <path d="M82 124L140 103L152 100L199 132L244 112L310 89L360 105V148H0Z" fill="#23777e"/>
+    <path d="M0 130H360V240H0Z" fill="#289b9f"/>
+    <path d="M0 153L66 145L126 145L43 149L80 154L0 158ZM45 176L123 172L150 174L91 175L0 189ZM0 138L170 135L116 140ZM161 143L249 142L228 146L182 144ZM96 167L157 162L179 164Z" fill="#a0d8c3"/>
+    <use href="#sail" transform="translate(70 160) scale(.8)"/>
+    <path d="M360 71L302 110L262 114L222 139L194 143L181 151L216 164L146 171L171 179L143 185L53 194L0 209V240H360Z" fill="#275952"/>
+    <use href="#grove" transform="translate(220 140) scale(1.13 1.24)" color="#275952"/>
+    <use href="#grove" transform="translate(281 116) scale(1.55 1.85)" color="#143b43"/>
+    <path d="M360 119Q298 138 260 142Q231 149 250 155Q309 170 228 180Q74 197 33 240H0Q0 204 96 194Q283 170 230 161Q154 151 280 132L360 105Z" fill="#ffcf81"/>
+    <path d="M360 123Q304 138 259 143Q231 149 250 155Q309 170 228 180Q74 197 33 240H78Q93 208 234 185Q330 169 259 153Q254 147 331 138Z" fill="#f78a41"/>
+    <path d="M360 151L309 158L291 186L259 186L223 208L130 240H360Z" fill="#143b43"/>
+    <use href="#grove" transform="translate(249 215) scale(2.45 2.26)" color="#143b43"/>
+    <use href="#grove" transform="translate(1 210) scale(.92 1.44)" color="#143b43"/>
+    <use href="#gull" transform="translate(149 55) scale(.85)" color="#163d49"/>
+    <use href="#gull" transform="translate(124 48) scale(.6)" color="#163d49"/>
+  </g>
+  <g id="logo">
+    <circle cx="26" cy="12" r="10.5" fill="#fc6830"/>
+    <path d="M3 20C12 18 15 4 28 11C36 16 41 12 47 8C41 19 36 22 24 17C18 14 13 21 3 20Z" fill="#faf9f4" stroke="#faf9f4" stroke-width="4"/>
+    <path d="M2 20C14 18 16 3 29 12C36 17 44 10 47 9C41 19 34 22 24 17C18 14 13 23 2 20ZM0 27C11 27 16 17 23 20C31 23 35 25 43 20C37 28 31 31 22 27C14 24 11 32 0 27ZM9 33C19 28 20 31 27 31C23 36 18 36 9 33Z" fill="#11384a"/>
+  </g>
+</defs>
+</svg>
+<div class="frame">
+  <header class="masthead">
+    <div class="mast-title" id="homeMark">
+      <div class="brand"><svg viewBox="0 0 48 38" class="mark" aria-hidden="true"><use href="#logo"/></svg><span>潮汐跑记</span></div>
+      <h1>跑步周报</h1>
+    </div>
+    <div class="mast-title" id="backMark" hidden>
+      <button type="button" data-back class="back">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4L2 12L10 20M2 12H22"/></svg>
+        返回周报
+      </button>
+      <span class="subtitle">训练详情</span>
+    </div>
+    <div class="calendar">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3V7M17 3V7M3 10H21M7 14H8M12 14H13M17 14H17.5M7 17H8M12 17H13"/></svg>
+      <span>2026 年 12 月 7 日至 13 日</span>
+    </div>
+  </header>
+  <main>
+    <section id="week" aria-label="跑步周报">
+      <section class="hero" aria-labelledby="weekDistance">
+        <svg class="mobile-sky" viewBox="0 0 358 206" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M216 43L271 40Q277 30 293 34Q315 8 348 24L360 28V44H276Z" fill="#fff5da"/>
+          <use href="#gull" transform="translate(206 38) rotate(-16) scale(.58)" color="#184756"/>
+          <use href="#gull" transform="translate(231 28) rotate(-6) scale(.38)" color="#184756"/>
+        </svg>
+        <svg class="landscape" viewBox="0 0 1180 300" aria-hidden="true">
+          <path d="M363 114L465 105Q477 98 494 100Q524 64 569 92Q582 97 585 105L693 112L565 111ZM862 64L918 60Q939 32 967 51Q988 48 1001 59L1119 64L984 66ZM1105 94L1167 87L1180 73V94Z" fill="#fff7e2"/>
+          <circle cx="719" cy="117" r="77" fill="#fa6b39"/>
+          <path d="M592 82L640 79H704L757 82H690ZM719 101L810 100L884 104H784Z" fill="#ffe4af"/>
+          <path fill="#ffba72" d="M0 171L321 113L391 134L482 121L502 126L533 119L568 128L618 147L672 149L697 156L777 166L821 139L848 141L862 132L889 137L943 114L971 116L980 112L1005 119L1122 81L1180 93V227H0Z"/>
+          <path fill="#89b5a1" d="M50 171L425 122L529 144L549 142L626 160L654 161L686 171H1006L908 151L956 121L973 116L1015 128L1071 103L1180 86V207H38Z"/>
+          <path fill="#3f9091" d="M210 102L450 128L496 150L527 155L549 153L600 166L617 176H210ZM837 172L895 143L931 149L985 130L1054 141L1100 119L1180 111V175Z"/>
+          <path d="M0 174H1180V300H0Z" fill="url(#sea)"/>
+          <path fill="#ffe7b6" d="M0 174L696 173L798 175L687 180L747 182L764 185L681 189L709 193L746 194L739 198L652 202L600 199L674 196L668 193L644 190L673 189L653 186L724 183L652 181L703 177L0 175ZM558 177L538 179L587 182L400 184L494 179ZM451 203L621 202L567 205L520 210L504 209ZM692 206L733 206L684 210L696 212L662 213L674 210L618 210ZM554 222L624 219L606 224L557 225L598 227L525 230ZM755 190L842 187L891 189L812 192ZM472 248L523 243L477 253L415 259Z"/>
+          <path d="M264 230L518 226L491 231L509 232L376 240L351 267L468 256L531 255L520 261L578 259L585 292L266 300ZM547 233L686 219L579 243L542 245L557 241L531 242Z" fill="#167484"/>
+          <use href="#sail" transform="translate(574 196) scale(.69)"/>
+          <use href="#sail" transform="translate(613 187) scale(.38)"/>
+          <g color="#15394a" class="far-birds">
+            <use href="#gull" transform="translate(549 64) rotate(-14) scale(1.18)"/>
+            <use href="#gull" transform="translate(597 47) rotate(12) scale(.7)"/>
+            <use href="#gull" transform="translate(520 83) rotate(-15) scale(.53)"/>
+            <use href="#gull" transform="translate(892 83) rotate(4) scale(.73)"/>
+            <use href="#gull" transform="translate(938 77) rotate(-11) scale(.44)"/>
+          </g>
+          <path d="M1180 129L1138 121L1118 114L1080 135L1028 146L969 138L947 157L902 169L893 178L868 184L894 189L935 190L913 198L894 198L1084 206L1180 178Z" fill="#2d736c"/>
+          <use href="#tower" transform="translate(1039 147) scale(.85)"/>
+          <use href="#grove" transform="translate(932 164) scale(.78 .8)" color="#245e5a"/>
+          <use href="#grove" transform="translate(1100 133) scale(1.5)" color="#245e5a"/>
+          <path d="M1180 104L1139 123L1115 127L1091 143L1028 142L989 160L963 159L927 176L946 180L890 195L927 211H1180Z" fill="#11465a"/>
+          <path d="M1133 130L1078 143L1022 159L1001 157L955 171L1012 163L993 174L1054 156L1087 146ZM970 164L966 169L923 178L953 165L981 158L1015 157Z" fill="#f2ad5a"/>
+          <path d="M1180 156L1145 149L1126 155Q993 181 872 199Q690 214 520 259Q454 271 387 300H1180Z" fill="#153b49"/>
+          <path d="M1180 165Q1104 180 932 196Q638 225 391 300H1180Z" fill="#ffdb94"/>
+          <path d="M1180 168Q834 206 675 250L623 266L746 252L572 300H1180Z" fill="#ffa155"/>
+          <path d="M1180 177Q1107 187 1039 197L1106 191L887 237L1034 218L882 258L1093 226L932 267L1154 237L1034 278L1180 261Z" fill="#e6753c"/>
+          <path d="M1180 235Q1058 255 880 300H807Q1001 255 1180 235ZM693 253L458 300H411L590 269ZM929 212L985 205L858 228L834 230Z" fill="#fff5d4"/>
+          <path d="M658 256L767 247L841 244L881 246L829 252L710 258L759 254ZM595 270L695 262L676 266ZM732 266L816 253L800 261Z" fill="#a84926"/>
+          <use href="#runner" transform="translate(738 84) scale(1.12)"/>
+          <use href="#grove" transform="translate(1093 163) scale(1.42 1.63)" color="#132f42"/>
+          <use href="#grove" transform="translate(1156 173) scale(2.37 2.85)" color="#132f42"/>
+          <path d="M1180 138L1128 156L1039 176L995 202L1118 188L1059 220L1180 188V300H986L1126 274L1069 273L1174 237L1106 234L1180 203Z" fill="#132f42"/>
+          <rect class="veil" width="1180" height="300" fill="url(#mist)"/>
+        </svg>
+        <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" fill="url(#paper)"/></svg>
+        <div class="hero-copy">
+          <h2 id="weekDistance">本周跑量</h2>
+          <p class="total"><b id="total"></b><span class="unit">公里</span></p>
+          <div class="comparison">
+            <span class="change">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L19 3M7 3H19V15"/></svg>
+              <span>比上周多 <b id="growth"></b></span>
+            </span>
+            <span class="previous" id="previous"></span>
+          </div>
+        </div>
+      </section>
+      <div class="report">
+        <section aria-labelledby="dailyTitle">
+          <div class="section-title"><h2 id="dailyTitle">每日跑量</h2><span>公里</span></div>
+          <figure class="plot" aria-label="12 月 7 日至 13 日每日跑量">
+            <div class="scale" aria-hidden="true"></div>
+            <ol class="days"></ol>
+          </figure>
+        </section>
+        <section class="workouts" aria-labelledby="runTitle">
+          <div class="section-title"><h2 id="runTitle">训练记录</h2><span id="count"></span></div>
+          <ol class="entries"></ol>
+        </section>
+      </div>
+    </section>
+    <article class="detail" hidden aria-labelledby="activityName">
+      <div>
+        <div class="cover" id="destination"></div>
+        <section class="summary">
+          <div class="meta" id="activityTime"></div>
+          <h1 id="activityName"></h1>
+          <dl class="metrics">
+            <div><dt>距离<span>（公里）</span></dt><dd><span class="metric-value" id="runLength"></span></dd></div>
+            <div><dt>时长<span>（分:秒）</span></dt><dd><span class="metric-value" id="duration"></span></dd></div>
+            <div><dt>平均配速<span>（分/公里）</span></dt><dd><span class="metric-value" id="average"></span></dd></div>
+          </dl>
+        </section>
+      </div>
+      <section class="breakdown" aria-labelledby="paceTitle">
+        <div class="section-title"><h2 id="paceTitle">每公里配速</h2><span>分/公里</span></div>
+        <table class="splits" aria-labelledby="paceTitle">
+          <thead><tr><th scope="col">公里</th><th scope="col">配速</th><th scope="col" colspan="2">与平均配速相比</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </article>
+  </main>
+  <footer class="colophon">
+    <div class="stamp">
+      <svg viewBox="0 0 28 14" aria-hidden="true"><path d="M0 4Q3 1 7 4T14 4T21 4T28 4M0 10Q3 7 7 10T14 10T21 10T28 10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      潮汐跑记
+    </div>
+    <span>模拟数据</span>
+  </footer>
+</div>
+<script>
+// 并排预览的三个子页面共享浏览器会话历史。预览内各自保留一个返回点。
+const runNavigation = (() => {
+  if (window === window.top || window.name !== 'run-preview') return history;
+  let entry;
+  return {
+    pushState(state, title, url) {
+      entry = { url: location.href, state: history.state };
+      history.replaceState(state, title, url);
+    },
+    back() {
+      if (!entry) return;
+      history.replaceState(entry.state, '', entry.url);
+      entry = null;
+      window.dispatchEvent(new PopStateEvent('popstate', { state: history.state }));
+    }
+  };
+})();
+
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const pad = n => String(n).padStart(2,'0');
+  const clock = seconds => Math.floor(seconds / 60) + ':' + pad(seconds % 60);
+  const days = Array.from('一二三四五六日');
+  const lastWeek = 12.0;
+  const runs = [
+    { id:'08', name:'滨河晨跑', time:'06:45', splits:['5:48','5:39','5:40','5:32','5:31'] },
+    { id:'10', name:'灯塔折返', time:'19:10', splits:['5:10','4:56','5:03'] },
+    { id:'12', name:'老港至海边植物园长距离训练', time:'07:30', splits:['6:15','6:09','6:11','6:05','6:04','6:00','5:56','5:52'] }
+  ].map(run => {
+    const seconds = run.splits.map(time => {
+      const [min,sec] = time.split(':').map(Number);
+      return min * 60 + sec;
+    });
+    const distance = seconds.length;
+    const duration = seconds.reduce((sum,n) => sum + n, 0);
+    return {...run, distance, duration, seconds, average:Math.round(duration / distance), day:'周' + days[Number(run.id) - 7]};
+  });
+  const runById = id => runs.find(run => run.id === id);
+  const total = runs.reduce((sum, run) => sum + run.distance, 0);
+  const peak = Math.max(...runs.map(run => run.distance));
+  const picture = id => `<svg aria-hidden="true" viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice">
+    <use href="#scene${id}"/><rect width="360" height="240" fill="url(#paper)" opacity=".2" style="mix-blend-mode:multiply"/>
+  </svg>`;
+  const runTime = run => `<span>12 月 ${Number(run.id)} 日</span><i aria-hidden="true"></i><span>${run.day} ${run.time}</span>`;
+  $('#total').textContent = total.toFixed(1);
+  $('#growth').textContent = (total - lastWeek).toFixed(1) + ' 公里';
+  $('#previous').textContent = '上周 ' + lastWeek.toFixed(1) + ' 公里';
+  $('#count').textContent = '共 ' + runs.length + ' 次';
+  $('.scale').innerHTML = [0,2,4,6,8].map(tick => `<div class="tick" style="bottom:${tick/peak*100}%"><span>${tick}</span></div>`).join('');
+  $('.days').innerHTML = days.map((day, i) => {
+    const date = pad(i+7);
+    const run = runById(date);
+    const label = run ? run.distance + ' 公里' : '休息';
+    return `<li class="day${run?' run':''}" aria-label="12 月 ${i+7} 日，周${day}，${label}">
+      <div class="bar-track" aria-hidden="true">
+        ${run ? `<div class="bar" style="height:${run.distance/peak*100}%">
+          <span class="value">${run.distance}</span>
+          <svg viewBox="0 0 48 140" preserveAspectRatio="none">
+            <rect width="48" height="140" fill="url(#barPaint)"/>
+            <path d="M0 94Q10 89 24 95T48 96V140H0Z" fill="#087286"/>
+            <path d="M0 115Q10 119 24 114T48 113V140H0Z" fill="#0e586e"/>
+          </svg></div>` : '<span class="rest">休息</span>'}
+      </div>
+      <div class="weekday" aria-hidden="true">周${day}</div>
+      <span class="date" aria-hidden="true">${date}</span>
+    </li>`;
+  }).join('');
+  $('.entries').innerHTML = runs.map(run => `<li>
+    <button type="button" data-run="${run.id}" class="record" aria-label="${run.name}，12 月 ${Number(run.id)} 日${run.day} ${run.time}，${run.distance} 公里，查看每公里配速">
+      <span class="cover">${picture(run.id)}</span>
+      <span><span class="name">${run.name}</span><span class="meta">${runTime(run)}</span></span>
+      <span class="distance"><strong>${run.distance.toFixed(1)}</strong>公里</span>
+      <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4L13 10L7 16"/></svg>
+    </button>
+  </li>`).join('');
+
+  const back = $('[data-back]');
+  const destination = $('#destination');
+  const week = $('#week');
+  const detail = $('.detail');
+  const source = run => $('[data-run="' + run.id + '"]');
+  function renderRun(run) {
+    destination.innerHTML = picture(run.id);
+    $('#activityName').textContent = run.name;
+    $('#activityTime').innerHTML = runTime(run);
+    $('#runLength').textContent = run.distance.toFixed(1);
+    $('#duration').textContent = clock(run.duration);
+    $('#average').textContent = clock(run.average);
+    const maxDiff = Math.max(1, ...run.seconds.map(s => Math.abs(run.average - s)));
+    $('.splits tbody').innerHTML = run.seconds.map((time,i) => {
+      const diff = run.average - time;
+      const text = diff === 0 ? '持平' : (diff > 0 ? '快 ' : '慢 ') + Math.abs(diff) + ' 秒';
+      return `<tr class="${diff<0?'slower':''}">
+        <th scope="row">${pad(i+1)}</th>
+        <td class="pace">${run.splits[i]}</td>
+        <td class="delta" aria-hidden="true"><span><i style="width:${Math.abs(diff)/maxDiff * 48}%"></i></span></td>
+        <td class="gap">${text}</td></tr>`;
+    }).join('');
+  }
+
+  // 先提交导航、滚动和焦点，再衔接同一幅插画。中途反向时从当前帧继续。
+  let active = null;
+  let motion = null;
+  let returnY = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function stopMotion() {
+    if (!motion) return;
+    const old = motion;
+    motion = null;
+    old.effects.forEach(effect => effect.cancel());
+    old.end.style.visibility = '';
+    old.clone.remove();
+    old.departing?.remove();
+  }
+  function bounds(el) {
+    const {top,left,width,height} = el.getBoundingClientRect();
+    return {top:top+'px',left:left+'px',width:width+'px',height:height+'px',borderRadius:getComputedStyle(el).borderRadius};
+  }
+  function fadingCopy(view, art) {
+    const copy = view.cloneNode(true);
+    copy.classList.add('departing');
+    copy.setAttribute('aria-hidden','true');
+    copy.inert = true;
+    const cover = active ? copy.querySelector('.cover') : copy.querySelector('[data-run="' + art.closest('button').dataset.run + '"] .cover');
+    cover.style.visibility = 'hidden';
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id], [data-run]').forEach(el => {
+      el.removeAttribute('id');
+      el.removeAttribute('data-run');
+    });
+    Object.assign(copy.style, bounds(view));
+    return copy;
+  }
+  function animateRoute(start, end, entering, departing) {
+    const final = bounds(end);
+    if (parseFloat(start.top) >= innerHeight || parseFloat(start.top) + parseFloat(start.height) <= 0 || !parseFloat(start.width)) return;
+    const clone = document.createElement('div');
+    clone.className = 'flight';
+    clone.setAttribute('aria-hidden','true');
+    clone.innerHTML = end.innerHTML;
+    Object.assign(clone.style,final);
+    document.body.append(clone);
+    end.style.visibility = 'hidden';
+    const session = motion = {clone, end, departing, effects:[]};
+    if (departing) {
+      document.body.append(departing);
+      const fade = departing.animate([{opacity:1},{opacity:0}],{duration:entering?156:100,easing:'ease-out',fill:'both'});
+      fade.onfinish = () => departing.remove();
+      session.effects.push(fade);
+    }
+    const easing = entering ? 'cubic-bezier(.18,.82,.21,1)' : 'cubic-bezier(.22,.72,.21,1)';
+    const travel = clone.animate([start, final],{duration:entering?320:275,easing,fill:'both'});
+    session.effects.push(travel);
+    const groups = entering ? [$('.summary'),$('.breakdown'),$('.colophon')] : [$('.hero'),$('.report'),$('.colophon')];
+    groups.forEach((group,index) => {
+      const offset = entering ? 9 : 0;
+      // 先等插图下缘让开日期，再依次显示摘要和分段。
+      const delay = entering ? 210 + Math.min(index,1)*50 : departing ? 86 : 0;
+      session.effects.push(group.animate([{opacity:0,transform:'translateY('+offset+'px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:entering?140:165,delay,easing,fill:'both'}));
+    });
+    Promise.allSettled(session.effects.map(effect => effect.finished)).then(() => {
+      if (motion === session) stopMotion();
+    });
+  }
+  function show(next, animate = true) {
+    const from = active;
+    if (from === next) return;
+    const run = next || from;
+    const row = source(run);
+    const entering = !!next;
+    const shared = row.querySelector('.cover');
+    const canAnimate = animate && !reduced.matches && typeof Element.prototype.animate === 'function' && (!from || !next);
+    const before = canAnimate && bounds(motion ? motion.clone : entering ? shared : destination);
+    const departing = canAnimate && !motion ? fadingCopy(entering ? week : detail, shared) : null;
+    stopMotion();
+    if (next) renderRun(next);
+    active = next;
+    detail.hidden = !entering;
+    week.hidden = entering;
+    $('#homeMark').hidden = entering;
+    $('#backMark').hidden = !entering;
+    document.title = (next ? next.name : '跑步周报') + ' · 潮汐跑记';
+    window.scrollTo(0, entering ? 0 : returnY);
+    const target = entering ? back : row;
+    target.focus({preventScroll:true});
+    const box = target.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= innerHeight) target.scrollIntoView({block:'nearest'});
+    if (canAnimate) animateRoute(before, entering ? destination : shared, entering, departing);
+  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const route = () => runById(location.hash.slice(5)) && location.hash.startsWith('#run-') ? runById(location.hash.slice(5)) : null;
+  let returning = false;
+  $('.entries').addEventListener('click', e => {
+    const button = e.target.closest('[data-run]');
+    if (!button || active || returning) return;
+    const next = runById(button.dataset.run);
+    returnY = window.scrollY;
+    runNavigation.pushState({training:next.id, returnY}, '', '#run-' + next.id);
+    show(next);
+  });
+  function goBack() {
+    if (!active || returning) return;
+    if (history.state && history.state.training === active.id) {
+      returning = true;
+      runNavigation.back();
+    } else {
+      history.replaceState(null,'',location.href.split('#')[0]);
+      show(null);
+    }
+  }
+  back.addEventListener('click',goBack);
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !e.repeat && active) {e.preventDefault();goBack();}
+  });
+  function syncRoute() {
+    returning = false;
+    const next = route();
+    if (next) returnY = history.state?.returnY ?? window.scrollY;
+    show(next);
+  }
+  window.addEventListener('popstate',syncRoute);
+  window.addEventListener('hashchange',syncRoute);
+  window.addEventListener('resize',stopMotion);
+  window.addEventListener('wheel',stopMotion,{passive:true});
+  window.addEventListener('touchmove',stopMotion,{passive:true});
+  reduced.addEventListener?.('change',stopMotion);
+  if (route()) {returnY = history.state?.returnY ?? 0;show(route(),false);}
+})();
+</script>
+</body>
+</html>
