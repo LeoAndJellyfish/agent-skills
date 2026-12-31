@@ -75,7 +75,7 @@ npm install -g leoandjellyfish-agent-skills
 git clone https://github.com/LeoAndJellyfish/agent-skills.git
 cd agent-skills
 npm pack
-npm install -g ./leoandjellyfish-agent-skills-1.1.0.tgz
+npm install -g ./leoandjellyfish-agent-skills-1.1.1.tgz
 
 # 主动同步全部仓内 Skill + external-skills.json 中列出的精选第三方 Skill（可选加 --include-optional）
 leo-skills sync --all

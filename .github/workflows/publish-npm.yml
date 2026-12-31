@@ -3,14 +3,15 @@ name: Publish npm Package
 on:
   release:
     types: [published]
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
 
 permissions:
   contents: read
   id-token: write
+
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -33,21 +34,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          registry-url: "https://registry.npmjs.org"
+      - name: Upgrade npm for OIDC Trusted Publishing
+        run: npm install -g npm@latest
+      - name: Verify npm version
+        run: npm --version
       - name: Run leo-skills CLI tests
         run: node --test scripts/test_leo_skills.mjs
-      - name: Sync package version with git tag
-        if: startsWith(github.ref_name, 'v')
+      - name: Sync package version with release tag
+        if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'v')
         run: |
           node -e "
             const fs = require('node:fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            pkg.version = process.env.REF_NAME.replace(/^v/, '');
+            pkg.version = process.env.TAG_NAME.replace(/^v/, '');
             fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
           "
         env:
-          REF_NAME: "${{ github.ref_name }}"
-      - name: Publish to npm
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TAG_NAME: "${{ github.event.release.tag_name }}"
+      - name: Publish to npm via OIDC Trusted Publisher
+        run: npm publish --provenance --access public --registry=https://registry.npmjs.org
