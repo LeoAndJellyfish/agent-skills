@@ -71,8 +71,11 @@ git clone https://github.com/LeoAndJellyfish/agent-skills.git
 # 从 npm 安装（发布到 registry.npmjs.org 后）
 npm install -g leoandjellyfish-agent-skills
 
-# 或直接从 GitHub 安装当前版本
-npm install -g git+https://github.com/LeoAndJellyfish/agent-skills.git
+# 或在本地克隆仓库后打包安装（避免 Windows npm 11 直接拉取 git+ 链接时的 tar 解压问题）
+git clone https://github.com/LeoAndJellyfish/agent-skills.git
+cd agent-skills
+npm pack
+npm install -g ./leoandjellyfish-agent-skills-1.1.0.tgz
 
 # 主动同步全部仓内 Skill + external-skills.json 中列出的精选第三方 Skill（可选加 --include-optional）
 leo-skills sync --all
