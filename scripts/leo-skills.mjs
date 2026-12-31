@@ -178,6 +178,38 @@ function shouldCopyEntry(srcPath) {
   return true;
 }
 
+function sleepSync(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+function renameWithRetry(fromPath, toPath, retries = 6, delayMs = 80) {
+  let lastErr;
+  for (let i = 0; i <= retries; i++) {
+    try {
+      fs.renameSync(fromPath, toPath);
+      return true;
+    } catch (err) {
+      lastErr = err;
+      if (err && (err.code === "EPERM" || err.code === "EBUSY" || err.code === "EACCES") && i < retries) {
+        sleepSync(delayMs * (i + 1));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastErr;
+}
+
+function removeQuietly(targetPath) {
+  try {
+    if (isPathExisting(targetPath)) {
+      fs.rmSync(targetPath, { recursive: true, force: true, maxRetries: 5, retryDelay: 80 });
+    }
+  } catch {
+    // Best-effort cleanup of temp/backup folders on Windows file locks.
+  }
+}
+
 function copyDirAtomic(srcDir, destParent, skillName, dryRun) {
   const destDir = path.join(destParent, skillName);
 
@@ -192,7 +224,12 @@ function copyDirAtomic(srcDir, destParent, skillName, dryRun) {
   }
 
   fs.mkdirSync(destParent, { recursive: true });
-  const tempDir = path.join(destParent, `.tmp-${skillName}-${process.pid}-${Date.now()}`);
+  const stamp = `${process.pid}-${Date.now()}`;
+  const tempDir = path.join(destParent, `.tmp-${skillName}-${stamp}`);
+  const oldDir = path.join(destParent, `.old-${skillName}-${stamp}`);
+  let movedOld = false;
+  let installed = false;
+
   try {
     fs.cpSync(srcDir, tempDir, {
       recursive: true,
@@ -201,14 +238,48 @@ function copyDirAtomic(srcDir, destParent, skillName, dryRun) {
     });
 
     if (isPathExisting(destDir)) {
-      fs.rmSync(destDir, { recursive: true, force: true });
+      try {
+        renameWithRetry(destDir, oldDir);
+        movedOld = true;
+      } catch (err) {
+        if (err && (err.code === "EPERM" || err.code === "EBUSY" || err.code === "EACCES")) {
+          fs.rmSync(destDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 80 });
+          fs.cpSync(tempDir, destDir, { recursive: true, force: true });
+          installed = true;
+        } else {
+          throw err;
+        }
+      }
     }
-    fs.renameSync(tempDir, destDir);
+
+    if (!installed) {
+      try {
+        renameWithRetry(tempDir, destDir);
+        installed = true;
+      } catch (err) {
+        if (err && (err.code === "EPERM" || err.code === "EBUSY" || err.code === "EACCES")) {
+          fs.cpSync(tempDir, destDir, { recursive: true, force: true });
+          installed = true;
+        } else {
+          throw err;
+        }
+      }
+    }
+
+    if (movedOld) {
+      removeQuietly(oldDir);
+    }
+    removeQuietly(tempDir);
     console.log(`[synced] ${skillName} -> ${destDir}`);
   } catch (err) {
-    if (isPathExisting(tempDir)) {
-      fs.rmSync(tempDir, { recursive: true, force: true });
+    if (!installed && movedOld && !isPathExisting(destDir) && isPathExisting(oldDir)) {
+      try {
+        renameWithRetry(oldDir, destDir);
+      } catch {
+        // Leave oldDir intact so user data can be recovered.
+      }
     }
+    removeQuietly(tempDir);
     throw err;
   }
 }
@@ -300,6 +371,11 @@ function runSync(opts) {
     }
     if (process.env.CI === "true" || process.env.GITHUB_ACTIONS === "true") {
       console.log("[skip] CI environment detected during postinstall");
+      return 0;
+    }
+    const normalizedRoot = PACKAGE_ROOT.replace(/\\/g, "/").toLowerCase();
+    if (normalizedRoot.includes("/_cacache/tmp/git-clone")) {
+      console.log("[skip] temporary npm git-clone preparation step");
       return 0;
     }
     if (process.env.npm_config_global !== "true" && process.env.LEO_SKILLS_FORCE_POSTINSTALL !== "1") {
