@@ -1,0 +1,45 @@
+{
+  "name": "leoandjellyfish-agent-skills",
+  "version": "1.1.0",
+  "description": "LeoAndJellyfish AI Agent Skills bundle and cross-agent sync CLI (compatible with Antigravity, Codex, Claude Code, Gemini CLI, OpenCode, and UniGetUI backup)",
+  "license": "MIT",
+  "author": "LeoAndJellyfish",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeoAndJellyfish/agent-skills.git"
+  },
+  "homepage": "https://github.com/LeoAndJellyfish/agent-skills#readme",
+  "bugs": {
+    "url": "https://github.com/LeoAndJellyfish/agent-skills/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "skills",
+    "antigravity",
+    "codex",
+    "claude-code",
+    "gemini-cli",
+    "unigetui"
+  ],
+  "bin": {
+    "leo-skills": "./scripts/leo-skills.mjs"
+  },
+  "files": [
+    "skills",
+    "external-skills.json",
+    "scripts/leo-skills.mjs",
+    ".claude-plugin"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "postinstall": "node ./scripts/leo-skills.mjs sync --postinstall",
+    "sync": "node ./scripts/leo-skills.mjs sync",
+    "sync:all": "node ./scripts/leo-skills.mjs sync --all",
+    "status": "node ./scripts/leo-skills.mjs status",
+    "test": "node --test ./scripts/test_leo_skills.mjs",
+    "validate": "python scripts/validate_skills.py"
+  }
+}

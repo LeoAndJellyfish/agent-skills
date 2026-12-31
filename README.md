@@ -63,6 +63,26 @@ git clone https://github.com/LeoAndJellyfish/agent-skills.git
 
 安装完成后，在对话中按工具约定调用即可（例如 Codex 中使用 `$research-talk-video`，Claude Code 中使用 `/research-talk-video`）。
 
+### 方式三：通过 npm / UniGetUI 全局安装与换机一键同步（含精选第三方 Skill）
+
+本仓库同时提供零依赖 npm 包 **`leoandjellyfish-agent-skills`** 与 `leo-skills` 命令。全局安装后会被 **UniGetUI 的定期软件包备份（`.ubundle`）** 自动收录；每次安装或更新都会通过 `postinstall` 自动将仓内 10 个 Skill 同步至 `~/.agents/skills/`（若检测到 `~/.gemini/config` 且尚无 `skills` 目录，则自动建立联接），并在缺失外部 Skill 时自动从上游 GitHub 仓库恢复：
+
+```sh
+# 从 npm 安装（发布到 registry.npmjs.org 后）
+npm install -g leoandjellyfish-agent-skills
+
+# 或直接从 GitHub 安装当前版本
+npm install -g git+https://github.com/LeoAndJellyfish/agent-skills.git
+
+# 主动同步全部仓内 Skill + external-skills.json 中列出的精选第三方 Skill（可选加 --include-optional）
+leo-skills sync --all
+
+# 查看所有技能的安装与 .skill-lock.json 追踪状态
+leo-skills status
+```
+
+> 说明：在 CI、非全局安装或设置 `LEO_SKILLS_SKIP_POSTINSTALL=1` 时，`postinstall` 会自动跳过；设置 `LEO_SKILLS_NO_EXTERNAL=1` 可仅同步仓内技能、跳过外部网络拉取。
+
 ---
 
 ## 仓库结构与本地校验
@@ -73,8 +93,11 @@ agent-skills/
 │   └── marketplace.json           # 统一索引（10 个仓内 Skill + 2 个独立旗舰仓）
 ├── .github/
 │   └── workflows/
-│       └── validate-skills.yml    # CI：规范校验与脚本单元测试
+│       ├── validate-skills.yml    # CI：规范校验、Python/Node 单测与 npm 打包检查
+│       └── publish-npm.yml        # Release / Tag 自动发布到 npm（含 provenance）
 ├── scripts/
+│   ├── leo-skills.mjs             # 零依赖 npm sync / status CLI 与 postinstall 钩子
+│   ├── test_leo_skills.mjs        # leo-skills Node 单元测试
 │   └── validate_skills.py         # 零依赖 Skill 规范与索引一致性校验脚本
 ├── skills/
 │   ├── collaborative-development/
@@ -88,7 +111,9 @@ agent-skills/
 │   ├── resumable-background-job/
 │   └── ui-flow-polish/
 ├── AGENTS.md
+├── external-skills.json           # 精选独立仓与第三方上游 GitHub Skill 清单
 ├── LICENSE
+├── package.json                   # leoandjellyfish-agent-skills npm 包定义
 └── README.md
 ```
 
@@ -99,6 +124,8 @@ python scripts/validate_skills.py
 python -m unittest discover -s skills/resumable-background-job/scripts -p "test_*.py" -v
 python -m unittest discover -s skills/institutional-doc-design/scripts -p "test_*.py" -v
 python -m unittest discover -s skills/obsidian-3d-editorial/scripts -p "test_*.py" -v
+node --test scripts/test_leo_skills.mjs
+npm pack --dry-run
 ```
 
 ---

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "agents": ["antigravity", "codex", "gemini-cli", "claude-code"],
+  "standalone": [
+    {
+      "repo": "LeoAndJellyfish/academic-less-ai-tone",
+      "skills": ["academic-less-ai-tone"]
+    },
+    {
+      "repo": "LeoAndJellyfish/ted-pre-master",
+      "skills": ["ted-pre-master"],
+      "optional": true
+    }
+  ],
+  "thirdParty": [
+    {
+      "repo": "oil-oil/beautify-github-readme",
+      "skills": ["beautify-github-readme"]
+    },
+    {
+      "repo": "tt-a1i/archify",
+      "skills": ["archify"]
+    },
+    {
+      "repo": "larashero3-dotcom/lieflat-charts",
+      "skills": ["lieflat-charts"]
+    },
+    {
+      "repo": "tinydesign-wq/chris-skills",
+      "skills": ["de-ai-ui"]
+    },
+    {
+      "repo": "adithya-s-k/manim_skill",
+      "skills": ["manim-composer", "manimce-best-practices"]
+    },
+    {
+      "repo": "TencentEdgeOne/edgeone-makers-tools",
+      "skills": ["edgeone-makers-tools"]
+    },
+    {
+      "repo": "GoogleChrome/modern-web-guidance",
+      "skills": ["modern-web-guidance"]
+    }
+  ]
+}
