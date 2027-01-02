@@ -30,7 +30,7 @@
 
 | 仓库 | 适用场景 | 独立维护原因 |
 | --- | --- | --- |
-| [academic-less-ai-tone](https://github.com/LeoAndJellyfish/academic-less-ai-tone) | 中文学术论文、研究报告、讲座逐字稿及幻灯片的去 AI 味证据核对与润色 | 独立版本发布线（V26）、校验脚本与 `SHA256SUMS` 校验清单 |
+| [academic-less-ai-tone](https://github.com/LeoAndJellyfish/academic-less-ai-tone) | 中英文学术论文、研究报告、讲座逐字稿及幻灯片的去 AI 味证据核对与润色 | 独立版本发布线（V27）、校验脚本与 `SHA256SUMS` 校验清单 |
 | [ted-pre-master](https://github.com/LeoAndJellyfish/ted-pre-master) | 依据 TED 一手资料创作、修订与排练以观点为中心的中文演讲稿 | 内含完整的 `evaluation/` 评测集、单元测试、发布打包器与跨平台 CI |
 
 ---
@@ -68,7 +68,7 @@ git clone https://github.com/LeoAndJellyfish/agent-skills.git
 本仓库同时提供零依赖 npm 包 **`leoandjellyfish-agent-skills`** 与 `leo-skills` 命令。全局安装后会被 **UniGetUI 的定期软件包备份（`.ubundle`）** 自动收录；每次安装或更新都会通过 `postinstall` 自动将仓内 10 个 Skill 同步至 `~/.agents/skills/`（若检测到 `~/.gemini/config` 且尚无 `skills` 目录，则自动建立联接），并在缺失外部 Skill 时自动从上游 GitHub 仓库恢复：
 
 ```sh
-# 从 npm 安装（发布到 registry.npmjs.org 后）
+# 从 npm 安装
 npm install -g leoandjellyfish-agent-skills
 
 # 或在本地克隆仓库后打包安装（避免 Windows npm 11 直接拉取 git+ 链接时的 tar 解压问题）
